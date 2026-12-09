@@ -1,14 +1,24 @@
 {
-  "rewrites": [
+  "routes": [
     {
-      "source": "/",
+      "src": "/",
       "has": [
         {
           "type": "host",
           "value": "app.verada.health"
         }
       ],
-      "destination": "/CIC/app/vtx.html"
+      "dest": "/CIC/app/vtx.html"
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "app.verada.health"
+        }
+      ],
+      "dest": "/CIC/app/$1"
     }
   ]
 }
