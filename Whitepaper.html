@@ -697,12 +697,134 @@
 
     .auth-card {
       width: 100%;
-      max-width: 440px;
+      max-width: 480px;
+      max-height: 92vh;
+      overflow-y: auto;
       background: #FAF8F7;
       border-radius: 14px;
-      padding: 28px 30px;
+      padding: 26px 28px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
       border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    /* Floating Full-Text NDA Reader Modal */
+    .nda-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 10050;
+      background: rgba(20, 7, 13, 0.78);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .nda-modal-backdrop.open {
+      display: flex;
+    }
+
+    .nda-modal-sheet {
+      width: 100%;
+      max-width: 780px;
+      max-height: 88vh;
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+      border: 1px solid #E3DCE0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .nda-modal-header {
+      padding: 16px 22px;
+      background: #46142A;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .nda-modal-body {
+      padding: 22px 26px;
+      overflow-y: auto;
+      font-size: 8.8pt;
+      line-height: 1.56;
+      color: #24191e;
+    }
+
+    .nda-modal-body h4 {
+      font-size: 9.5pt;
+      color: #46142A;
+      margin: 14px 0 5px 0;
+    }
+
+    .nda-modal-body p, .nda-modal-body li {
+      margin: 0 0 7px 0;
+      font-size: 8.7pt;
+      color: #2B2025;
+    }
+
+    .nda-modal-body ul {
+      margin: 4px 0 10px 0;
+      padding-left: 18px;
+    }
+
+    .nda-modal-footer {
+      padding: 13px 22px;
+      background: #FAF8F7;
+      border-top: 1px solid #E3DCE0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .nda-trigger-card {
+      background: #ffffff;
+      border: 1px solid #D5CBD0;
+      border-left: 4px solid #B81D52;
+      border-radius: 8px;
+      padding: 11px 13px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .nda-check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: #F7EBF0;
+      border: 1px solid #E8CED9;
+      border-radius: 8px;
+      padding: 9px 11px;
+      margin-bottom: 10px;
+      font-size: 7.9pt;
+      line-height: 1.4;
+      color: #1F1419;
+    }
+
+    .nda-check-row input[type="checkbox"] {
+      margin-top: 2px;
+      accent-color: #B81D52;
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .sig-input {
+      font-family: 'Georgia', serif;
+      font-style: italic;
+      font-size: 10.5pt;
+      color: #46142A;
     }
 
     .auth-header {
@@ -1108,7 +1230,7 @@
       </div>
 
       <h1 id="authHeading" class="auth-title">Investor &amp; Partner Portal</h1>
-      <p class="auth-desc">Sign in with your approved Google account to view the whitepaper, or submit an access request for owner approval.</p>
+      <p class="auth-desc">Sign in with your approved Google account to view the whitepaper, or execute the Investor &amp; Partner Mutual NDA (with portfolio-company ring-fencing) to request access.</p>
 
       <!-- Step 1: Google Sign-In -->
       <div id="signInPanel">
@@ -1124,40 +1246,178 @@
 
         <div class="auth-divider">Not on the list yet?</div>
 
-        <button type="button" id="showRequestBtn" class="auth-secondary-btn">Request Access to Whitepaper</button>
+        <button type="button" id="showRequestBtn" class="auth-secondary-btn">Sign Mutual NDA &amp; Request Access</button>
       </div>
 
-      <!-- Step 2: Request Access Form -->
+      <!-- Step 2: Request Access Form + Floating Mutual NDA (Clause 12.8) -->
       <form id="requestForm" style="display: none;" novalidate>
         <div class="auth-field">
-          <label for="reqName" class="auth-label">Full Name</label>
+          <label for="reqName" class="auth-label">Counterparty Full Legal Name (Authorised Signatory)</label>
           <input id="reqName" type="text" class="auth-input" placeholder="Jane Doe" required>
         </div>
 
         <div class="auth-field">
-          <label for="reqEmail" class="auth-label">Google / Work Email</label>
+          <label for="reqEmail" class="auth-label">Google / Work Email (for Notices &amp; Portal Access)</label>
           <input id="reqEmail" type="email" class="auth-input" placeholder="jane@organisation.com" required>
         </div>
 
         <div class="auth-field">
-          <label for="reqOrg" class="auth-label">Organisation &amp; Role</label>
-          <input id="reqOrg" type="text" class="auth-input" placeholder="e.g. Managing Partner, Health Ventures" required>
+          <label for="reqOrg" class="auth-label">Fund / Company Name &amp; Title / Role</label>
+          <input id="reqOrg" type="text" class="auth-input" placeholder="e.g. Managing Partner, Health Ventures Ltd (or Individual)" required>
         </div>
 
         <div class="auth-field">
-          <label for="reqNote" class="auth-label">Context / Introducer (Optional)</label>
-          <input id="reqNote" type="text" class="auth-input" placeholder="Referred by / discussion context">
+          <label for="reqAddress" class="auth-label">Registered Office or Residential Address (Clause 2)</label>
+          <input id="reqAddress" type="text" class="auth-input" placeholder="e.g. 10 Bishopsgate, London EC2N 4BQ" required>
         </div>
 
-        <button type="submit" class="auth-btn">Submit Access Request</button>
+        <div class="auth-field">
+          <label for="reqNote" class="auth-label">Investment / Partnership Focus or Introducer (Optional)</label>
+          <input id="reqNote" type="text" class="auth-input" placeholder="e.g. Seed / Series A health tech diligence / MedTech OEM partnership">
+        </div>
+
+        <div class="nda-trigger-card">
+          <div>
+            <div style="font-weight:700; font-size:8.6pt; color:#46142A;">Investor &amp; Strategic Partner Mutual NDA</div>
+            <div style="font-size:7.6pt; color:#6B5B62;">English Law &bull; Co. No. 17137766 &bull; Portfolio Ring-Fence &amp; Non-Replication</div>
+          </div>
+          <button type="button" id="openNdaModalBtn" class="mini-btn approve" style="padding:7px 12px; white-space:nowrap;">Read Full Agreement</button>
+        </div>
+
+        <label class="nda-check-row" for="ndaAgreeCheck">
+          <input id="ndaAgreeCheck" type="checkbox" required>
+          <span>I have read and agree to be legally bound by the <strong>Verada Health Ltd Mutual Non-Disclosure Agreement</strong> (including Clauses 2.2, 2.3 and 4.1 prohibiting disclosure to or replication across any existing or prospective portfolio companies), and execute it electronically under Clause 12.8.</span>
+        </label>
+
+        <div class="auth-field">
+          <label for="reqSignature" class="auth-label">Electronic Signature (Type Your Full Legal Name)</label>
+          <input id="reqSignature" type="text" class="auth-input sig-input" placeholder="Type full name as electronic signature" required>
+        </div>
+
+        <button type="submit" class="auth-btn">Sign Mutual NDA &amp; Submit Access Request</button>
         <button type="button" id="backToSignInBtn" class="auth-secondary-btn" style="margin-top: 8px; background: transparent;">&larr; Back to Google Sign-In</button>
       </form>
 
       <div id="authError" class="auth-error" role="alert"></div>
       <div id="authSuccess" class="auth-success" role="status"></div>
+      <button type="button" id="downloadNdaCopyBtn" class="auth-secondary-btn" style="display:none; margin-top:8px;">Download Executed NDA Copy (.html)</button>
 
       <div class="auth-footer-note">
         <strong>Confidentiality &amp; Audit Notice:</strong> Every view is logged to the signed-in Google account and watermarked across all 15 pages.
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING FULL-TEXT INVESTOR & PARTNER MUTUAL NDA MODAL -->
+  <div id="ndaReaderModal" class="nda-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ndaModalHeading">
+    <div class="nda-modal-sheet">
+      <div class="nda-modal-header">
+        <div>
+          <div style="font-size:7.2pt; text-transform:uppercase; letter-spacing:0.1em; color:#F2A7C3; font-weight:700;">Commercial in Confidence &bull; England &amp; Wales</div>
+          <h2 id="ndaModalHeading" style="color:#ffffff; font-size:12pt; margin:2px 0 0 0;">Mutual Non-Disclosure Agreement (Investor &amp; Strategic Partner Edition)</h2>
+        </div>
+        <button type="button" id="closeNdaModalBtn" class="mini-btn" style="background:rgba(255,255,255,0.14); color:#fff; border-color:rgba(255,255,255,0.28); padding:6px 11px;">Close</button>
+      </div>
+
+      <div id="ndaFullText" class="nda-modal-body">
+        <p><strong>This Agreement is dated <span id="ndaEffectiveDate"></span> (the Effective Date).</strong></p>
+
+        <h4>Parties</h4>
+        <p>(1) <strong>VERADA HEALTH LTD</strong>, a company incorporated in England and Wales with company number <strong>17137766</strong>, whose registered office is at 71&ndash;75 Shelton Street, Covent Garden, London WC2H 9JQ (<strong>Verada</strong>); and</p>
+        <p>(2) <strong id="ndaPreviewParty">[Counterparty Name &amp; Organisation]</strong>, residing or having its registered office at <strong id="ndaPreviewAddress">[Counterparty Address]</strong> (the <strong>Counterparty</strong>), each a party and together the parties.</p>
+
+        <h4>Background</h4>
+        <p>(A) Verada, together with Verada Holdings Ltd and Verada Community Healthcare CIC Ltd (<strong>Verada CIC</strong>) and its group entities, is developing clinical services, digital platforms and life-sciences assets set out in a series of whitepapers and related materials, including the programmes listed in the Schedule (the <strong>Programmes</strong>).</p>
+        <p>(B) The parties wish to exchange information so that they can evaluate, discuss and, if they choose, agree an investment, financing, strategic partnership, supply, licensing, pilot, research or commercial arrangement relating to one or more of the Programmes (the <strong>Purpose</strong>).</p>
+        <p>(C) Each party is willing to disclose information for the Purpose only on the terms of this Agreement.</p>
+
+        <h4>1. Definitions and interpretation</h4>
+        <p><strong>1.1</strong> In this Agreement:</p>
+        <p><strong>Affiliate</strong> means, for Verada, Verada Holdings Ltd, Verada CIC (a community interest company), Verada Wellness and Optimization Ltd, Verada Clinical Research Ltd, Verada Molecules Research Ltd and any entity that controls, is controlled by or is under common control with Verada; and, for the Counterparty, any entity that controls, is controlled by or is under common control with it, excluding any Portfolio Company unless expressly bound in writing.</p>
+        <p><strong>Confidential Information</strong> means all information of a confidential nature, in any form or medium, disclosed or made available by or for a party or its Affiliates (the <strong>Discloser</strong>) to the other party or its Representatives (the <strong>Recipient</strong>), before, on or after the Effective Date, in connection with the Purpose. It includes: whitepapers, investment memoranda, pitch decks, proposals and their drafts; corporate architecture, entity separation models, pricing, costings, margins, unit economics, cap-table, funding and commercial models; clinical pathways, protocols, triage and escalation rules, hazard logs and safety cases; VTX software, AI architecture, device integration, data and product information; pharmaceutical repurposing candidates, MIDD/QSP/PBPK models, regulatory strategies and IP analyses; supplier, OEM, manufacturer, partner, customer and payor information and the terms negotiated with them; business plans, go-to-market strategies, market analyses and research proposals; and any analysis, compilation, investment committee paper or note prepared by the Recipient that contains or reflects any of that information.</p>
+        <p><strong>Portfolio Company</strong> means any company, fund investment, venture, joint venture, investee or commercial entity in which the Counterparty or any fund managed or advised by the Counterparty holds an equity, debt, option, board, observer or advisory interest.</p>
+        <p><strong>Representatives</strong> means a party's and its Affiliates' directors, officers, investment committee members, partners, employees, contractors, clinical advisers, professional advisers, funders and potential co-investors, who strictly need to know the Confidential Information for the Purpose. For the avoidance of doubt, <strong>Representatives does not include any director, officer, employee or adviser of any Portfolio Company</strong> unless agreed in writing in advance by the Discloser.</p>
+        <p><strong>1.2</strong> Information is Confidential Information whether or not it is marked as confidential, if a reasonable person would understand it to be confidential from its nature or the circumstances of its disclosure. Information disclosed orally is Confidential Information if it is identified as confidential at the time or is of that nature.</p>
+
+        <h4>2. Obligations of confidence, non-replication and portfolio-company ring-fence</h4>
+        <p><strong>2.1</strong> The Recipient shall: (a) keep the Confidential Information secret and confidential; (b) use the Confidential Information solely and exclusively for the Purpose; (c) not disclose the Confidential Information to any person except as permitted by clause 4; (d) not copy, reduce to writing or otherwise record the Confidential Information except as reasonably necessary for the Purpose; (e) apply security measures and a degree of care to the Confidential Information at least equal to those it applies to its own confidential information, and in any case no less than reasonable care; and (f) notify the Discloser promptly on becoming aware of any unauthorised use or disclosure of the Confidential Information, and take reasonable steps to limit its effect.</p>
+        <p><strong>2.2 Non-replication and non-circumvention.</strong> The Recipient shall not use or exploit the Confidential Information (in whole or in part, directly or indirectly) to develop, design, build, fund, offer, acquire or procure, whether itself or through any Affiliate, Portfolio Company or third party, any service, clinical pathway, digital platform, drug-repurposing asset or product that replicates, imitates or competes with a Programme, or to approach or solicit the Discloser's OEMs, suppliers, manufacturers, clinical sites, partners, key personnel or customers about the matters disclosed, except with the Discloser's prior written consent.</p>
+        <p><strong>2.3 Portfolio Company ethical wall (anti-cross-pollination).</strong> Where the Counterparty is an investor, venture capital or private equity fund, corporate venturer, family office or strategic partner holding interests in one or more Portfolio Companies: (a) the Counterparty shall maintain strict information barriers (ethical walls) separating its deal team evaluating the Purpose from the management, board representatives and operations of every Portfolio Company; (b) no Confidential Information (nor any summary, insight, pathway design, commercial model or strategic takeaway derived from it) shall be shared with, made accessible to, or used for the operational or strategic benefit of any Portfolio Company; and (c) nothing in this Agreement restricts the Counterparty from evaluating or investing in other businesses in the ordinary course, provided that it complies strictly with clauses 2.1, 2.2 and this clause 2.3 and does not use or disclose any Confidential Information in doing so.</p>
+
+        <h4>3. Exceptions</h4>
+        <p><strong>3.1</strong> Clause 2 does not apply to information that the Recipient can show by contemporaneous written records: (a) is or becomes generally available to the public, other than through a breach of this Agreement; (b) was lawfully in its possession free of any obligation of confidence before the Discloser disclosed it; (c) was lawfully received from a third party who was free to disclose it without breaching any duty of confidence; or (d) was independently developed by or for the Recipient by personnel who had no access to and made no use of or reference to the Confidential Information.</p>
+
+        <h4>4. Permitted and required disclosure</h4>
+        <p><strong>4.1</strong> The Recipient may disclose Confidential Information only to those of its Representatives (excluding any Portfolio Company personnel) who strictly need to know it for the Purpose, provided that before any disclosure it informs them of its strictly confidential nature and ensures that they are bound by written obligations or professional duties of confidentiality and non-use no less onerous than those in this Agreement. The Recipient is fully liable for any act or omission of its Representatives that would be a breach of this Agreement if done by the Recipient.</p>
+        <p><strong>4.2</strong> The Recipient may disclose Confidential Information to the extent required by law, by any governmental or regulatory authority (including the Financial Conduct Authority, the Care Quality Commission and NHS England) or by a court of competent jurisdiction. To the extent permitted by law, it shall give the Discloser as much advance written notice as possible, consult the Discloser on the timing and content of the disclosure, and disclose only the minimum required.</p>
+        <p><strong>4.3 Freedom of information.</strong> Where the Recipient is subject to the Freedom of Information Act 2000 or the Environmental Information Regulations 2004, it shall notify the Discloser promptly of any request for Confidential Information, consult the Discloser before responding, and take the Discloser's representations into account, including on the application of any exemption for information provided in confidence or for commercial interests. The final decision on disclosure rests with the Recipient.</p>
+
+        <h4>5. Personal data and patient information</h4>
+        <p><strong>5.1</strong> The parties do not intend to share personal data, including any information about identifiable patients, service users or staff, under this Agreement. Neither party shall disclose personal data to the other under this Agreement.</p>
+        <p><strong>5.2</strong> Any sharing of personal data shall take place only under a separate data sharing or data processing agreement that complies with the UK General Data Protection Regulation, the Data Protection Act 2018 and, where applicable, the common law duty of confidentiality and the Caldicott Principles.</p>
+        <p><strong>5.3</strong> If a party receives personal data in breach of clause 5.1, it shall notify the other party without undue delay, shall not use it, and shall securely delete or return it as the other party directs.</p>
+
+        <h4>6. Return and destruction</h4>
+        <p><strong>6.1</strong> On the Discloser's written request, and in any event within 10 business days when the Recipient decides not to proceed with the Purpose, the Recipient shall promptly return or securely destroy all Confidential Information and copies (including any notes, analyses or investment papers reflecting it) in its or its Representatives' possession, and confirm in writing that it has done so.</p>
+        <p><strong>6.2</strong> The Recipient may keep a single archival copy where strictly required by law, regulatory record-keeping rules or institutional governance, or held in routine automated electronic back-ups that are not readily accessible, provided that clause 2 continues to apply to it in full.</p>
+
+        <h4>7. Ownership and no licence</h4>
+        <p><strong>7.1</strong> All Confidential Information remains the exclusive property of the Discloser (or the relevant Affiliate). No licence, option or right of any patent, copyright, database right, design right, trade mark, know-how, software, model or other intellectual property right is granted or implied by this Agreement.</p>
+        <p><strong>7.2</strong> The terms of any investment, commercial partnership, licensing or advisory engagement will be set out in a separate definitive written agreement signed by the parties.</p>
+
+        <h4>8. No obligation and no warranty</h4>
+        <p><strong>8.1</strong> This Agreement does not oblige either party to disclose any particular information, to proceed with the Purpose or to enter into any further agreement. Any whitepaper, financial illustration, proposal, price or plan disclosed is for evaluation and discussion only and is not an offer capable of acceptance, unless a separate written contract signed by both parties says otherwise.</p>
+        <p><strong>8.2</strong> Confidential Information is provided "as is". The Discloser gives no warranty or representation as to its accuracy or completeness, and has no liability for the Recipient's use of it, except in the case of fraud.</p>
+
+        <h4>9. Competition law</h4>
+        <p><strong>9.1</strong> The parties shall comply with the Competition Act 1998. Where the parties (or any of their Affiliates) are actual or potential competitors, neither party shall disclose competitively sensitive information, such as its own current or future prices, margins or bidding intentions, except where it is necessary for the Purpose and appropriate safeguards are in place.</p>
+
+        <h4>10. Term</h4>
+        <p><strong>10.1</strong> This Agreement applies to Confidential Information disclosed during the period of three years from the Effective Date. Either party may end that disclosure period earlier by giving 30 days' written notice.</p>
+        <p><strong>10.2</strong> The Recipient's obligations in respect of Confidential Information continue for five years after the end of that period. Obligations relating to trade secrets, proprietary software/MIDD architectures, pricing and terms agreed with OEMs, suppliers or manufacturers continue for as long as the information remains confidential.</p>
+
+        <h4>11. Remedies</h4>
+        <p><strong>11.1</strong> Each party acknowledges that damages alone would not be an adequate remedy for a breach or threatened breach of this Agreement (including any unauthorised disclosure to or exploitation by a Portfolio Company), and that the Discloser shall be entitled to seek an injunction, specific performance or other equitable relief without proof of special damage, in addition to any other remedy available at law or in equity.</p>
+
+        <h4>12. General</h4>
+        <p><strong>12.1 Entire agreement.</strong> This Agreement is the entire agreement between the parties about its subject matter and supersedes any earlier confidentiality arrangement between them about the Purpose.</p>
+        <p><strong>12.2 Variation and waiver.</strong> No variation is effective unless in writing and signed by both parties. A failure or delay in exercising a right is not a waiver of it.</p>
+        <p><strong>12.3 Assignment.</strong> Neither party may assign or transfer its rights or obligations without the other party's prior written consent, except that Verada may assign them to an Affiliate.</p>
+        <p><strong>12.4 No partnership.</strong> Nothing in this Agreement creates a partnership, joint venture, fiduciary duty or agency between the parties.</p>
+        <p><strong>12.5 Third-party rights.</strong> Verada Holdings Ltd, Verada CIC, Verada Wellness and Optimization Ltd, Verada Clinical Research Ltd and Verada Molecules Research Ltd may each enforce this Agreement in respect of their own Confidential Information under the Contracts (Rights of Third Parties) Act 1999. Otherwise, no person other than the parties has any right to enforce its terms. The parties may vary or end this Agreement without any Affiliate's consent.</p>
+        <p><strong>12.6 Notices.</strong> Notices shall be in writing and sent to the address or email address set out in the signature block (or as notified in writing). A notice sent by email is received at the time of transmission, unless sent outside business hours, when it is received at 9:00 am on the next business day.</p>
+        <p><strong>12.7 Severance.</strong> If any provision is found invalid or unenforceable, it shall be modified to the minimum extent necessary to make it enforceable, and the rest of this Agreement is unaffected.</p>
+        <p><strong>12.8 Counterparts and electronic signature.</strong> This Agreement may be signed in counterparts and by electronic signature, each of which is an original and which together form one agreement.</p>
+        <p><strong>12.9 Governing law and jurisdiction.</strong> This Agreement and any dispute or claim arising out of or in connection with it (including non-contractual disputes or claims) are governed by the law of England and Wales. The courts of England and Wales have exclusive jurisdiction.</p>
+
+        <h4>Schedule: The Programmes</h4>
+        <p>The Programmes are the services, platforms, clinical pathways, research operations and pharmaceutical assets described in Verada Holdings Ltd, Verada Health Ltd, Verada CIC and Affiliate whitepapers, proposals and related materials, including but not limited to:</p>
+        <ul>
+          <li>VTX clinical orchestration software, AI integration layer, interoperability frameworks and OEM market-access services.</li>
+          <li>Pre-operative screening, optimisation and readiness, from listing to admission.</li>
+          <li>Home sleep diagnostics and CPAP follow-up, including the perioperative sleep apnoea pathway.</li>
+          <li>Monitored surgical recovery on the ward and at home after discharge.</li>
+          <li>End-to-end elective pathways for independent-sector and NHS providers, from listing to recovery at home.</li>
+          <li>Adult social care and care home services, including virtual wards, neurorehabilitation (including recoveriX) and in-home blood testing.</li>
+          <li>NHS step-down beds and intermediate care; Home assurance, preventive health, metabolic and longevity services.</li>
+          <li>Decentralised clinical trial (DCT), SMO, digital biomarker and digital endpoint research operations.</li>
+          <li>Model-informed drug development (MIDD / QSP / PBPK) and CNS drug-repurposing asset origination programmes.</li>
+          <li>Associated research and evaluation proposals, including applications to the National Institute for Health and Care Research (NIHR) and regulatory submissions (MHRA / CQC / FDA).</li>
+          <li>Any other programme or entity initiative that the parties agree in writing (including by email) is covered by this Agreement.</li>
+        </ul>
+
+        <div style="margin-top:14px; padding:12px; background:#FAF8F7; border:1px solid #E3DCE0; border-radius:8px;">
+          <strong>Pre-signed for and on behalf of VERADA HEALTH LTD (and Affiliates):</strong><br>
+          Signature: <em>/s/ Dilip Pasupuleti</em> &bull; Name: Dilip Pasupuleti &bull; Title: Founder and Chief Executive Officer &bull; Company No.: 17137766 &bull; Email for notices: dilip@verada.health
+        </div>
+      </div>
+
+      <div class="nda-modal-footer">
+        <span style="font-size:7.6pt; color:#6B5B62;">Scroll to review all clauses, then accept to return to your signature.</span>
+        <div style="display:flex; gap:8px;">
+          <button type="button" id="cancelNdaModalBtn" class="mini-btn" style="padding:8px 14px;">Cancel</button>
+          <button type="button" id="acceptNdaModalBtn" class="mini-btn approve" style="padding:8px 16px;">I Have Read &amp; Accept Agreement</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1240,12 +1500,6 @@
       collection
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    /**
-     * OWNER & ACCESS CONFIGURATION
-     * Paste your Firebase web app config object into MY_FIREBASE_CONFIG below.
-     * Note: Zero whitepaper content is stored in this HTML file—it is fetched
-     * from Firestore ONLY after Google Sign-In and allowlist verification.
-     */
     const OWNER_EMAILS = [
       'dilip.verada@gmail.com',
       'dilip.pc@gmail.com'
@@ -1268,7 +1522,7 @@
 
     const firebaseConfig = typeof __firebase_config !== 'undefined'
       ? JSON.parse(__firebase_config)
-      : (MY_FIREBASE_CONFIG.apiKey !== "PASTE_YOUR_API_KEY_HERE" ? MY_FIREBASE_CONFIG : null);
+      : MY_FIREBASE_CONFIG;
 
     const authGate = document.getElementById('authGate');
     const signInPanel = document.getElementById('signInPanel');
@@ -1278,6 +1532,12 @@
     const backToSignInBtn = document.getElementById('backToSignInBtn');
     const authError = document.getElementById('authError');
     const authSuccess = document.getElementById('authSuccess');
+    const downloadNdaCopyBtn = document.getElementById('downloadNdaCopyBtn');
+    const ndaReaderModal = document.getElementById('ndaReaderModal');
+    const openNdaModalBtn = document.getElementById('openNdaModalBtn');
+    const closeNdaModalBtn = document.getElementById('closeNdaModalBtn');
+    const cancelNdaModalBtn = document.getElementById('cancelNdaModalBtn');
+    const acceptNdaModalBtn = document.getElementById('acceptNdaModalBtn');
     const protectedDoc = document.getElementById('protectedDoc');
     const whitepaperPagesContainer = document.getElementById('whitepaperPagesContainer');
     const viewerIdentity = document.getElementById('viewerIdentity');
@@ -1295,6 +1555,40 @@
     let approvedCache = new Set(DEFAULT_APPROVED_EMAILS.map(e => e.toLowerCase()));
     let currentGoogleUser = null;
     let ownerListenersAttached = false;
+    let lastExecutedNdaRecord = null;
+
+    const ndaDateEl = document.getElementById('ndaEffectiveDate');
+    if (ndaDateEl) {
+      ndaDateEl.textContent = new Date().toLocaleDateString('en-GB', {
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric'
+      });
+    }
+
+    function openFloatingNda() {
+      const n = document.getElementById('reqName').value.trim();
+      const o = document.getElementById('reqOrg').value.trim();
+      const a = document.getElementById('reqAddress').value.trim();
+      document.getElementById('ndaPreviewParty').textContent = n
+        ? (o ? `${n} (${o})` : n)
+        : '[Counterparty Name & Organisation]';
+      document.getElementById('ndaPreviewAddress').textContent = a || '[Counterparty Address]';
+      ndaReaderModal.classList.add('open');
+    }
+
+    openNdaModalBtn.addEventListener('click', openFloatingNda);
+    closeNdaModalBtn.addEventListener('click', () => ndaReaderModal.classList.remove('open'));
+    cancelNdaModalBtn.addEventListener('click', () => ndaReaderModal.classList.remove('open'));
+    acceptNdaModalBtn.addEventListener('click', () => {
+      document.getElementById('ndaAgreeCheck').checked = true;
+      ndaReaderModal.classList.remove('open');
+      const sigField = document.getElementById('reqSignature');
+      if (!sigField.value.trim() && document.getElementById('reqName').value.trim()) {
+        sigField.value = document.getElementById('reqName').value.trim();
+      }
+      sigField.focus();
+    });
 
     function showError(msg) {
       authSuccess.style.display = 'none';
@@ -1358,7 +1652,6 @@
         return;
       }
 
-      // Fetch protected whitepaper HTML directly from Firestore (enforced by Firestore Security Rules)
       try {
         const contentRef = doc(db, 'whitepaper_protected_content', 'latest');
         const contentSnap = await getDoc(contentRef);
@@ -1392,7 +1685,6 @@
       protectedDoc.classList.remove('locked');
       window.scrollTo({ top: 0, behavior: 'instant' });
 
-      // Record access audit log in Firestore
       try {
         await addDoc(collection(db, 'whitepaper_access_logs'), {
           email,
@@ -1412,25 +1704,19 @@
       adminModal.classList.remove('open');
     }
 
-    // Initialize Firebase if configured
     async function initServices() {
-      if (!firebaseConfig) {
-        showError('Firebase configuration is missing.');
-        return;
-      }
+      if (!firebaseConfig) return;
       try {
         app = initializeApp(firebaseConfig);
         auth = getAuth(app);
         db = getFirestore(app);
 
-        // Ensure baseline auth session for public allowlist / request queue
         if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
           await signInWithCustomToken(auth, __initial_auth_token);
         } else if (!auth.currentUser) {
           await signInAnonymously(auth);
         }
 
-        // Listen to live approved emails list (readable by any authenticated user)
         const approvedCol = collection(db, 'whitepaper_approved_users');
         onSnapshot(approvedCol, (snapshot) => {
           const nextSet = new Set(DEFAULT_APPROVED_EMAILS.map(e => e.toLowerCase()));
@@ -1445,13 +1731,12 @@
           approvedCache = nextSet;
           renderApprovedList(items);
 
-          // Re-evaluate active Google user if approval status changed live
           if (currentGoogleUser && currentGoogleUser.email) {
             if (isApproved(currentGoogleUser.email)) {
               unlockDocument(currentGoogleUser);
             } else {
               lockDocument();
-              showError(`Your Google account (${currentGoogleUser.email}) is not yet approved. Submit an access request below to notify the owner.`);
+              showError(`Your Google account (${currentGoogleUser.email}) is not yet approved. Execute the Mutual NDA below to request access.`);
             }
           }
         }, (err) => console.warn('Approved users listener warning:', err.message));
@@ -1472,7 +1757,8 @@
         <div class="admin-row">
           <div>
             <strong>${r.name || 'Applicant'}</strong> (${r.email})<br>
-            <span style="color:#6B5B62;">${r.organisation || ''} ${r.note ? '• ' + r.note : ''}</span>
+            <span style="color:#6B5B62;">${r.organisation || ''} ${r.address ? '• ' + r.address : ''} ${r.note ? '• ' + r.note : ''}</span><br>
+            <span style="color:#1E4B42; font-size:7.4pt; font-weight:600;">${r.ndaSigned ? '✓ Mutual NDA Signed (/s/ ' + (r.ndaSignature || r.name) + ' • ' + (r.ndaEffectiveDate || '') + ')' : '⚠ Legacy request (no NDA)'}</span>
           </div>
           <div style="display:flex; gap:6px; align-items:center;">
             <span class="badge-pending">Pending</span>
@@ -1487,8 +1773,15 @@
           const email = btn.getAttribute('data-approve-email').toLowerCase();
           const reqId = btn.getAttribute('data-approve-id');
           if (!db || !auth?.currentUser) return;
+          const reqObj = pending.find(item => item.id === reqId) || {};
           await setDoc(doc(db, 'whitepaper_approved_users', email), {
             email,
+            name: reqObj.name || '',
+            organisation: reqObj.organisation || '',
+            address: reqObj.address || '',
+            ndaSigned: Boolean(reqObj.ndaSigned),
+            ndaSignature: reqObj.ndaSignature || '',
+            ndaEffectiveDate: reqObj.ndaEffectiveDate || '',
             approvedAt: new Date().toISOString()
           });
           await updateDoc(doc(db, 'whitepaper_access_requests', reqId), {
@@ -1540,12 +1833,12 @@
       `).join('');
     }
 
-    // UI Event Listeners
     showRequestBtn.addEventListener('click', () => {
       signInPanel.style.display = 'none';
       requestForm.style.display = 'block';
       authError.style.display = 'none';
       authSuccess.style.display = 'none';
+      downloadNdaCopyBtn.style.display = 'none';
     });
 
     backToSignInBtn.addEventListener('click', () => {
@@ -1575,7 +1868,7 @@
         } else {
           document.getElementById('reqEmail').value = currentGoogleUser.email || '';
           document.getElementById('reqName').value = currentGoogleUser.displayName || '';
-          showError(`Signed in as ${currentGoogleUser.email}, which is not yet on the approved list. Click "Request Access to Whitepaper" below to request entry.`);
+          showError(`Signed in as ${currentGoogleUser.email}, which is not yet on the approved list. Click "Sign Mutual NDA & Request Access" below.`);
         }
       } catch (err) {
         if (err.code !== 'auth/popup-closed-by-user') {
@@ -1590,10 +1883,18 @@
       const name = document.getElementById('reqName').value.trim();
       const email = document.getElementById('reqEmail').value.trim().toLowerCase();
       const organisation = document.getElementById('reqOrg').value.trim();
+      const address = document.getElementById('reqAddress').value.trim();
       const note = document.getElementById('reqNote').value.trim();
+      const ndaAgreed = document.getElementById('ndaAgreeCheck').checked;
+      const ndaSignature = document.getElementById('reqSignature').value.trim();
 
-      if (!name || !email || !email.includes('@') || !organisation) {
-        showError('Please enter your full name, valid email address, and organisation.');
+      if (!name || !email || !email.includes('@') || !organisation || !address) {
+        showError('Please enter your full legal name, email address, organisation/role, and residential or registered address.');
+        return;
+      }
+
+      if (!ndaAgreed || !ndaSignature) {
+        showError('You must tick the Mutual NDA agreement box and type your full legal name as your electronic signature.');
         return;
       }
 
@@ -1604,26 +1905,41 @@
         return;
       }
 
+      const effectiveDate = new Date().toLocaleDateString('en-GB', {
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric'
+      });
+      const signedAtIso = new Date().toISOString();
+
       if (db && auth) {
         try {
           submitBtn.disabled = true;
-          submitBtn.textContent = 'Submitting...';
+          submitBtn.textContent = 'Executing NDA & Submitting...';
           if (!auth.currentUser) {
             await signInAnonymously(auth);
           }
 
-          // Use normalized email as Document ID so Firestore 'allow create' blocks duplicate requests at the server
-          const reqRef = doc(db, 'whitepaper_access_requests', email);
-          await setDoc(reqRef, {
+          const record = {
             name: name.slice(0, 120),
             email: email.slice(0, 160),
             organisation: organisation.slice(0, 160),
+            address: address.slice(0, 240),
             note: note.slice(0, 300),
+            ndaSigned: true,
+            ndaVersion: 'Verada_Investor_Partner_Mutual_NDA_v2_EW',
+            ndaSignature: ndaSignature.slice(0, 120),
+            ndaEffectiveDate: effectiveDate,
+            ndaSignedAt: signedAtIso,
+            userAgent: navigator.userAgent.slice(0, 240),
             status: 'pending',
-            requestedAt: new Date().toISOString()
-          });
+            requestedAt: signedAtIso
+          };
 
-          // Send instant email notification to owner mailboxes via FormSubmit hidden form POST
+          const reqRef = doc(db, 'whitepaper_access_requests', email);
+          await setDoc(reqRef, record);
+          lastExecutedNdaRecord = record;
+
           try {
             const iframeName = 'fs_notify_' + Date.now();
             const iframe = document.createElement('iframe');
@@ -1637,13 +1953,19 @@
             mailForm.target = iframeName;
 
             const fields = {
-              _subject: `Verada Whitepaper Access Request: ${name} (${organisation})`,
+              _subject: `Signed Investor/Partner NDA & Whitepaper Request: ${name} (${organisation})`,
               _cc: 'dilip.verada@gmail.com',
               _captcha: 'false',
               _template: 'table',
-              Name: name,
-              Email: email,
-              Organisation: organisation,
+              _autoresponse: `EXECUTED MUTUAL NON-DISCLOSURE AGREEMENT — VERADA HEALTH LTD (Co. No. 17137766)\n\nDear ${name},\n\nThank you for executing the Verada Health Ltd Investor & Strategic Partner Mutual Non-Disclosure Agreement (Version: Verada_Investor_Partner_Mutual_NDA_v2_EW).\n\nEXECUTION RECEIPT:\n• Counterparty: ${name} (${organisation})\n• Address: ${address}\n• Email for Notices: ${email}\n• Effective Date: ${effectiveDate}\n• Electronic Signature: /s/ ${ndaSignature}\n• Counter-signed for Verada Health Ltd: /s/ Dilip Pasupuleti (Founder & CEO)\n• Executed Timestamp (UTC): ${signedAtIso}\n\nYour access request for the Verada Holdings Investor & Partner Whitepaper (https://verada.health/Whitepaper.html) is now queued for owner approval. Once approved, sign in using your Google account (${email}) to access the portal.\n\nCommercial in Confidence | Verada Health Ltd, 71-75 Shelton Street, Covent Garden, London WC2H 9JQ`,
+              email: email,
+              Counterparty_Name: name,
+              Email_For_Notices: email,
+              Organisation_Role: organisation,
+              Address: address,
+              Electronic_Signature: `/s/ ${ndaSignature}`,
+              Effective_Date: effectiveDate,
+              Executed_Timestamp_UTC: signedAtIso,
               Note: note || 'None provided',
               Approve_At: 'https://verada.health/Whitepaper.html'
             };
@@ -1669,20 +1991,50 @@
           requestForm.reset();
           requestForm.style.display = 'none';
           signInPanel.style.display = 'block';
-          showSuccess(`Access request submitted for ${email}. Only one request per email is needed—once approved by Verada Holdings, sign in with your Google account.`);
+          downloadNdaCopyBtn.style.display = 'block';
+          showSuccess(`Mutual NDA executed electronically (/s/ ${ndaSignature}). An execution receipt has been sent to ${email} and you can download the full signed copy below. Once approved, sign in with Google.`);
         } catch (err) {
           if (err.code === 'permission-denied') {
             requestForm.style.display = 'none';
             signInPanel.style.display = 'block';
-            showSuccess(`An access request for ${email} is already on file and awaiting owner approval. Multiple submissions are blocked.`);
+            showSuccess(`An executed NDA and access request for ${email} is already on file and awaiting owner approval.`);
           } else {
             showError(`Unable to submit request (${err.code || err.message}).`);
           }
         } finally {
           submitBtn.disabled = false;
-          submitBtn.textContent = 'Submit Access Request';
+          submitBtn.textContent = 'Sign Mutual NDA & Submit Access Request';
         }
       }
+    });
+
+    downloadNdaCopyBtn.addEventListener('click', () => {
+      if (!lastExecutedNdaRecord) return;
+      const r = lastExecutedNdaRecord;
+      const bodyHtml = document.getElementById('ndaFullText').innerHTML;
+      const docLines = [
+        '<!DOCTYPE html>',
+        '<html lang="en-GB">',
+        '<head><meta charset="UTF-8"><title>Executed Mutual NDA - ' + r.name + '</title>',
+        '<style>body{font-family:Georgia,serif;max-width:780px;margin:32px auto;padding:0 20px;line-height:1.55;color:#111;}h4{margin-top:16px;}table{width:100%;border-collapse:collapse;margin-top:24px;}td{border:1px solid #333;padding:10px;vertical-align:top;width:50%;}</style>',
+        '</head><body>',
+        '<h2>EXECUTED MUTUAL NON-DISCLOSURE AGREEMENT</h2>',
+        '<p><strong>Effective Date:</strong> ' + r.ndaEffectiveDate + '<br>',
+        '<strong>Counterparty:</strong> ' + r.name + ' (' + r.organisation + ')<br>',
+        '<strong>Address:</strong> ' + r.address + '</p><hr>',
+        bodyHtml,
+        '<table><tr>',
+        '<td><strong>For and on behalf of VERADA HEALTH LTD</strong><br><br>Signature: <em>/s/ Dilip Pasupuleti</em><br>Name: Dilip Pasupuleti<br>Title: Founder and Chief Executive Officer<br>Date: ' + r.ndaEffectiveDate + '</td>',
+        '<td><strong>For and on behalf of COUNTERPARTY</strong><br><br>Electronic Signature: <em>/s/ ' + r.ndaSignature + '</em><br>Name: ' + r.name + '<br>Role/Org: ' + r.organisation + '<br>Date: ' + r.ndaEffectiveDate + '<br>Email for notices: ' + r.email + '<br>Audit Timestamp: ' + r.ndaSignedAt + '</td>',
+        '</tr></table></body></html>'
+      ];
+      const blob = new Blob([docLines.join('\n')], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Verada_Investor_Mutual_NDA_${r.name.replace(/[^a-z0-9]/gi, '_')}.html`;
+      a.click();
+      URL.revokeObjectURL(url);
     });
 
     manageAccessBtn.addEventListener('click', () => adminModal.classList.add('open'));
