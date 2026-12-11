@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Verada Holdings Investor &amp; Partner Whitepaper</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    @page { size: 210mm 297mm; margin: 0; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    html { background-color: #e5e2e0; }
+    @media (prefers-color-scheme: dark) {
+      html { background-color: #181617; }
+    }
+    body {
+      padding: 24px 0;
+      margin: 0 auto;
+      max-width: 1160px !important;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 9.4pt;
+      line-height: 1.48;
+      color: #24191e;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :root {
+      --plum-deep: #46142A;
+      --plum-rich: #5E1938;
+      --berry: #B81D52;
+      --blush-tint: #F7EBF0;
+      --blush-border: #E8CED9;
+      --off-white: #FAF8F7;
+      --alabaster: #F4F2F1;
+      --sage: #2D6A5E;
+      --sage-tint: #EAF2F0;
+      --sand: #D99B52;
+      --sand-tint: #FBF4EB;
+      --ink-dark: #1F1419;
+      --ink-body: #36292F;
+      --ink-muted: #6B5B62;
+      --rule: #E3DCE0;
+    }
+
+    .page {
+      width: 210mm;
+      height: 297mm;
+      margin: 0 auto 14px auto;
+      padding: 13mm 16mm 11mm 16mm;
+      background-color: var(--off-white);
+      border: 1px solid rgba(70, 20, 42, 0.14);
+      box-shadow: 0 12px 32px rgba(31, 20, 25, 0.12);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Cover & Closing Dark Brand Pages */
+    .page.cover-page {
+      background: linear-gradient(155deg, #46142A 0%, #5E1938 58%, #360E20 100%);
+      color: #ffffff;
+      padding: 18mm 18mm 14mm 18mm;
+      border: none;
+    }
+
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 6.5pt;
+      margin-bottom: 10pt;
+      border-bottom: 1px solid var(--rule);
+      flex-shrink: 0;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 6pt;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 8.5pt;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--plum-deep);
+    }
+
+    .header-section {
+      font-size: 7.5pt;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .page-content {
+      flex: 1 1 0;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .page-content > * + * {
+      margin-top: 10pt;
+    }
+
+    .page-content > :is(h1, h2, h3, h4, .section-head) + * {
+      margin-top: 6pt;
+    }
+
+    .page-footer {
+      flex-shrink: 0;
+      margin-top: auto;
+      padding-top: 6pt;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 7.5pt;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+    }
+
+    .cover-page .page-footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      margin: 0;
+      color: var(--plum-deep);
+    }
+
+    .section-head {
+      margin-bottom: 4pt;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 7.5pt;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--berry);
+      margin-bottom: 2.5pt;
+    }
+
+    h2 {
+      font-size: 15pt;
+      line-height: 1.22;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--plum-deep);
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    h3 {
+      font-size: 10pt;
+      line-height: 1.3;
+      font-weight: 700;
+      color: var(--plum-rich);
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin: 0;
+      color: var(--ink-body);
+    }
+
+    .lead {
+      font-size: 9.8pt;
+      line-height: 1.48;
+      color: var(--ink-dark);
+    }
+
+    /* Cover Elements */
+    .cover-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cover-logo-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10pt;
+    }
+
+    .cover-wordmark {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 20pt;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .cover-badge {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 4pt 10pt;
+      border-radius: 999px;
+      font-size: 7.5pt;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #F7EBF0;
+    }
+
+    .cover-hero {
+      margin-top: 32pt;
+    }
+
+    .cover-eyebrow {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 8.5pt;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #F2A7C3;
+      margin-bottom: 10pt;
+    }
+
+    .cover-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 31pt;
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+      margin-bottom: 14pt;
+    }
+
+    .cover-subtitle {
+      font-size: 11.2pt;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 94%;
+    }
+
+    .cover-divider {
+      width: 48pt;
+      height: 3pt;
+      background-color: var(--berry);
+      border-radius: 2pt;
+      margin: 22pt 0;
+    }
+
+    .cover-thesis-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-left: 4pt solid var(--berry);
+      border-radius: 6pt;
+      padding: 14pt 16pt;
+      margin-top: 16pt;
+    }
+
+    .cover-thesis-label {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 8pt;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #F2A7C3;
+      margin-bottom: 5pt;
+    }
+
+    .cover-thesis-text {
+      font-size: 9.8pt;
+      line-height: 1.55;
+      color: #ffffff;
+    }
+
+    .cover-pillars {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7pt;
+      margin-top: 22pt;
+    }
+
+    .cover-pillar {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 5pt;
+      padding: 8pt 8pt;
+    }
+
+    .cover-pillar-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 7.5pt;
+      font-weight: 700;
+      color: #F2A7C3;
+      margin-bottom: 3pt;
+    }
+
+    .cover-pillar-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 7.8pt;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #ffffff;
+    }
+
+    /* Structured Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8pt;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7.5pt;
+    }
+
+    .grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6pt;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--rule);
+      border-radius: 6pt;
+      padding: 8.5pt 10pt;
+      box-shadow: 0 1px 3px rgba(70, 20, 42, 0.04);
+    }
+
+    .card-blush {
+      background: var(--blush-tint);
+      border: 1px solid var(--blush-border);
+      border-radius: 6pt;
+      padding: 8.5pt 10pt;
+    }
+
+    .card-sage {
+      background: var(--sage-tint);
+      border: 1px solid #C6DDD8;
+      border-radius: 6pt;
+      padding: 8.5pt 10pt;
+    }
+
+    .card-sand {
+      background: var(--sand-tint);
+      border: 1px solid #EDD6B4;
+      border-radius: 6pt;
+      padding: 8.5pt 10pt;
+    }
+
+    .card-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 7.5pt;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--berry);
+      margin-bottom: 2pt;
+    }
+
+    .card-sage .card-num { color: var(--sage); }
+
+    .card-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 8.8pt;
+      font-weight: 700;
+      color: var(--plum-deep);
+      margin-bottom: 3pt;
+    }
+
+    .card-sage .card-title { color: #1E4B42; }
+    .card-sand .card-title { color: #7C511A; }
+
+    .card p, .card-blush p, .card-sage p, .card-sand p {
+      font-size: 8.3pt;
+      line-height: 1.4;
+    }
+
+    /* Callout Banners */
+    .callout {
+      border-left: 3.5pt solid var(--berry);
+      background: var(--blush-tint);
+      padding: 7.5pt 10.5pt;
+      border-radius: 0 5pt 5pt 0;
+    }
+
+    .callout.sage {
+      border-left-color: var(--sage);
+      background: var(--sage-tint);
+    }
+
+    .callout.sand {
+      border-left-color: var(--sand);
+      background: var(--sand-tint);
+    }
+
+    .callout-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--plum-deep);
+      margin-bottom: 2pt;
+    }
+
+    .callout.sage .callout-title { color: #1E4B42; }
+    .callout.sand .callout-title { color: #7C511A; }
+
+    .callout p {
+      font-size: 8.4pt;
+      line-height: 1.4;
+    }
+
+    /* Architecture Diagram */
+    .arch-box {
+      background: #ffffff;
+      border: 1px solid var(--rule);
+      border-radius: 8pt;
+      padding: 11pt;
+    }
+
+    .arch-parent {
+      background: var(--plum-deep);
+      color: #ffffff;
+      border-radius: 6pt;
+      padding: 9pt 12pt;
+      text-align: center;
+    }
+
+    .arch-parent-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10.5pt;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: #ffffff;
+    }
+
+    .arch-parent-sub {
+      font-size: 7.8pt;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #F2A7C3;
+      margin-top: 2pt;
+    }
+
+    .arch-connector {
+      height: 14pt;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6pt;
+    }
+
+    .arch-node {
+      background: var(--off-white);
+      border: 1px solid var(--blush-border);
+      border-top: 3pt solid var(--berry);
+      border-radius: 5pt;
+      padding: 7.5pt 6.5pt;
+    }
+
+    .arch-node.sage-top {
+      border-top-color: var(--sage);
+      border-color: #C6DDD8;
+    }
+
+    .arch-node-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 7.5pt;
+      font-weight: 800;
+      color: var(--berry);
+      margin-bottom: 2pt;
+    }
+
+    .arch-node.sage-top .arch-node-num {
+      color: var(--sage);
+    }
+
+    .arch-node-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 7.8pt;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--plum-deep);
+      margin-bottom: 5pt;
+    }
+
+    .arch-node-list {
+      margin: 0;
+      padding-left: 9pt;
+      font-size: 7.3pt;
+      line-height: 1.35;
+      color: var(--ink-muted);
+    }
+
+    .arch-node-list li {
+      margin-bottom: 2pt;
+    }
+
+    /* Entity Banner Header */
+    .entity-banner {
+      background: linear-gradient(135deg, #46142A 0%, #641B3B 100%);
+      color: #ffffff;
+      border-radius: 7pt;
+      padding: 10.5pt 13pt;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12pt;
+    }
+
+    .entity-banner.sage-theme {
+      background: linear-gradient(135deg, #214F46 0%, #2D6A5E 100%);
+    }
+
+    .entity-banner-kicker {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 7.3pt;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #F2A7C3;
+      margin-bottom: 2pt;
+    }
+
+    .entity-banner.sage-theme .entity-banner-kicker {
+      color: #B6DDD5;
+    }
+
+    .entity-banner-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14pt;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 2pt;
+    }
+
+    .entity-banner-sub {
+      font-size: 8.5pt;
+      line-height: 1.38;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* Evidence Loop Visual */
+    .loop-bar {
+      background: var(--plum-deep);
+      color: #ffffff;
+      border-radius: 6pt;
+      padding: 10pt 12pt;
+      display: flex;
+      flex-direction: column;
+      gap: 6pt;
+    }
+
+    .loop-steps {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6pt;
+    }
+
+    .loop-step {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 4pt;
+      padding: 5pt 8pt;
+      text-align: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 8.5pt;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+    }
+
+    .loop-arrow {
+      color: #F2A7C3;
+      font-weight: 800;
+      font-size: 11pt;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.1pt;
+      line-height: 1.36;
+      background: #ffffff;
+      border-radius: 5pt;
+      overflow: hidden;
+    }
+
+    thead { display: table-header-group; }
+
+    th {
+      background-color: var(--plum-deep);
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 7.4pt;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 5pt 7pt;
+      text-align: left;
+      border: 1px solid var(--plum-deep);
+    }
+
+    td {
+      padding: 5pt 7pt;
+      border: 1px solid var(--rule);
+      vertical-align: top;
+      color: var(--ink-body);
+    }
+
+    tbody tr:nth-child(even) td {
+      background-color: #FCF9FA;
+    }
+
+    td strong {
+      color: var(--plum-deep);
+      font-weight: 700;
+    }
+
+    /* Narrative sub-blocks inside entity pages */
+    .detail-block {
+      background: #ffffff;
+      border: 1px solid var(--rule);
+      border-radius: 5pt;
+      padding: 7.5pt 9.5pt;
+    }
+
+    .detail-block h4 {
+      font-size: 8.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--plum-deep);
+      margin-bottom: 2.5pt;
+    }
+
+    .detail-block.sage-accent h4 {
+      color: #1E4B42;
+    }
+
+    .detail-block p {
+      font-size: 8.3pt;
+      line-height: 1.4;
+    }
+
+    /* Closing Page Cards */
+    .dark-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-top: 3pt solid var(--berry);
+      border-radius: 6pt;
+      padding: 11pt 11pt;
+    }
+
+    .dark-card h3 {
+      color: #F2A7C3;
+      font-size: 9.8pt;
+      margin-bottom: 5pt;
+    }
+
+    .dark-card p {
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 8.6pt;
+      line-height: 1.45;
+    }
+
+    /* Authenticated Access Gate & Viewer Bar */
+    .auth-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(155deg, #2D0C1B 0%, #46142A 55%, #1E0812 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 440px;
+      background: #FAF8F7;
+      border-radius: 14px;
+      padding: 28px 30px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .auth-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .auth-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 15pt;
+      color: #46142A;
+    }
+
+    .auth-pill {
+      background: #F7EBF0;
+      color: #B81D52;
+      border: 1px solid #E8CED9;
+      font-size: 7.5pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .auth-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14pt;
+      font-weight: 800;
+      color: #1F1419;
+      margin-bottom: 6px;
+    }
+
+    .auth-desc {
+      font-size: 8.8pt;
+      color: #6B5B62;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .auth-field {
+      margin-bottom: 12px;
+    }
+
+    .auth-label {
+      display: block;
+      font-size: 7.8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #46142A;
+      margin-bottom: 5px;
+    }
+
+    .auth-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #D5CBD0;
+      background: #ffffff;
+      font-family: 'Inter', sans-serif;
+      font-size: 9.5pt;
+      color: #1F1419;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .auth-input:focus {
+      border-color: #B81D52;
+      box-shadow: 0 0 0 3px rgba(184, 29, 82, 0.14);
+    }
+
+    .auth-btn {
+      width: 100%;
+      margin-top: 6px;
+      padding: 11px 16px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #46142A 0%, #B81D52 100%);
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 9.5pt;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+
+    .auth-btn:hover { opacity: 0.94; }
+    .auth-btn:active { transform: translateY(1px); }
+
+    .google-btn {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 8px;
+      border: 1px solid #D5CBD0;
+      background: #ffffff;
+      color: #1F1419;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 9.5pt;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 2px 6px rgba(31, 20, 25, 0.06);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .google-btn:hover {
+      background: #F7EBF0;
+      border-color: #B81D52;
+    }
+
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 16px 0;
+      font-size: 7.5pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #6B5B62;
+    }
+
+    .auth-divider::before,
+    .auth-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #E3DCE0;
+    }
+
+    .auth-secondary-btn {
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid #E8CED9;
+      background: #F7EBF0;
+      color: #46142A;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 8.8pt;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .auth-secondary-btn:hover {
+      background: #F0DCE4;
+    }
+
+    .auth-success {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 7px;
+      background: #EAF2F0;
+      border: 1px solid #B6DDD5;
+      color: #1E4B42;
+      font-size: 8.4pt;
+      line-height: 1.45;
+    }
+
+    /* Owner Access Console Modal */
+    .admin-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9500;
+      background: rgba(31, 20, 25, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .admin-modal.open {
+      display: flex;
+    }
+
+    .admin-card {
+      width: 100%;
+      max-width: 680px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: #FAF8F7;
+      border-radius: 12px;
+      padding: 22px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+      border: 1px solid #E3DCE0;
+    }
+
+    .admin-section {
+      background: #ffffff;
+      border: 1px solid #E3DCE0;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-top: 12px;
+    }
+
+    .admin-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px solid #F1ECEE;
+      font-size: 8.4pt;
+    }
+
+    .admin-row:last-child {
+      border-bottom: none;
+    }
+
+    .badge-pending {
+      background: #FBF4EB;
+      color: #7C511A;
+      border: 1px solid #EDD6B4;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 7.2pt;
+      font-weight: 700;
+    }
+
+    .badge-approved {
+      background: #EAF2F0;
+      color: #1E4B42;
+      border: 1px solid #C6DDD8;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 7.2pt;
+      font-weight: 700;
+    }
+
+    .mini-btn {
+      padding: 4px 9px;
+      border-radius: 5px;
+      border: 1px solid #D5CBD0;
+      background: #ffffff;
+      font-size: 7.5pt;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mini-btn.approve {
+      background: #2D6A5E;
+      border-color: #2D6A5E;
+      color: #ffffff;
+    }
+
+    .mini-btn.revoke {
+      background: #FDECEF;
+      border-color: #F3B8C4;
+      color: #9E1442;
+    }
+
+    .auth-error {
+      display: none;
+      margin-top: 12px;
+      padding: 9px 11px;
+      border-radius: 7px;
+      background: #FDECEF;
+      border: 1px solid #F3B8C4;
+      color: #9E1442;
+      font-size: 8.3pt;
+      line-height: 1.4;
+    }
+
+    .auth-footer-note {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid #E3DCE0;
+      font-size: 7.6pt;
+      color: #6B5B62;
+      line-height: 1.45;
+    }
+
+    /* Viewer Control Bar */
+    .viewer-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 500;
+      width: 210mm;
+      max-width: calc(100vw - 24px);
+      margin: 0 auto 14px auto;
+      background: rgba(70, 20, 42, 0.96);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 10px 28px rgba(31, 20, 25, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .viewer-user {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 8.4pt;
+      color: #F7EBF0;
+    }
+
+    .viewer-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ADE80;
+      box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.2);
+    }
+
+    .viewer-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .viewer-btn {
+      padding: 6px 11px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 8pt;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .viewer-btn:hover { background: rgba(255, 255, 255, 0.18); }
+
+    .viewer-btn.primary {
+      background: #B81D52;
+      border-color: #B81D52;
+    }
+
+    .viewer-btn.primary:hover { background: #9E1645; }
+
+    /* Subtle Watermark on Protected Pages */
+    .watermark-banner {
+      font-size: 7pt;
+      font-weight: 600;
+      color: rgba(107, 91, 98, 0.72);
+      letter-spacing: 0.03em;
+    }
+
+    .cover-page .watermark-banner {
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    .protected-doc.locked {
+      display: none;
+    }
+
+    @media print {
+      *, *::before, *::after {
+        box-shadow: none !important;
+        text-shadow: none !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      html, body { padding: 0; background: none; }
+      .auth-gate, .viewer-bar, .admin-modal { display: none !important; }
+      .page {
+        margin: 0;
+        border: none;
+        break-after: page;
+        page-break-after: always;
+      }
+      .page:last-child { break-after: auto; page-break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ACCESS GATE OVERLAY -->
+  <div id="authGate" class="auth-gate" role="dialog" aria-modal="true" aria-labelledby="authHeading">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="auth-brand">
+          <svg width="26" height="26" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M32 54L18 22M32 54L46 22" stroke="#B81D52" stroke-width="5" stroke-linecap="round"/>
+            <path d="M25 38C18 35 12 30 9 23M39 38C46 35 52 30 55 23" stroke="#B81D52" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="18" cy="20" r="4" fill="#46142A"/>
+            <circle cx="46" cy="20" r="4" fill="#46142A"/>
+            <circle cx="9" cy="21" r="3.5" fill="#46142A"/>
+            <circle cx="55" cy="21" r="3.5" fill="#46142A"/>
+          </svg>
+          <span>Verada Holdings</span>
+        </div>
+        <span class="auth-pill">Restricted Access</span>
+      </div>
+
+      <h1 id="authHeading" class="auth-title">Investor &amp; Partner Portal</h1>
+      <p class="auth-desc">Sign in with your approved Google account to view the whitepaper, or submit an access request for owner approval.</p>
+
+      <!-- Step 1: Google Sign-In -->
+      <div id="signInPanel">
+        <button type="button" id="googleSignInBtn" class="google-btn">
+          <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+            <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+
+        <div class="auth-divider">Not on the list yet?</div>
+
+        <button type="button" id="showRequestBtn" class="auth-secondary-btn">Request Access to Whitepaper</button>
+      </div>
+
+      <!-- Step 2: Request Access Form -->
+      <form id="requestForm" style="display: none;" novalidate>
+        <div class="auth-field">
+          <label for="reqName" class="auth-label">Full Name</label>
+          <input id="reqName" type="text" class="auth-input" placeholder="Jane Doe" required>
+        </div>
+
+        <div class="auth-field">
+          <label for="reqEmail" class="auth-label">Google / Work Email</label>
+          <input id="reqEmail" type="email" class="auth-input" placeholder="jane@organisation.com" required>
+        </div>
+
+        <div class="auth-field">
+          <label for="reqOrg" class="auth-label">Organisation &amp; Role</label>
+          <input id="reqOrg" type="text" class="auth-input" placeholder="e.g. Managing Partner, Health Ventures" required>
+        </div>
+
+        <div class="auth-field">
+          <label for="reqNote" class="auth-label">Context / Introducer (Optional)</label>
+          <input id="reqNote" type="text" class="auth-input" placeholder="Referred by / discussion context">
+        </div>
+
+        <button type="submit" class="auth-btn">Submit Access Request</button>
+        <button type="button" id="backToSignInBtn" class="auth-secondary-btn" style="margin-top: 8px; background: transparent;">&larr; Back to Google Sign-In</button>
+      </form>
+
+      <div id="authError" class="auth-error" role="alert"></div>
+      <div id="authSuccess" class="auth-success" role="status"></div>
+
+      <div class="auth-footer-note">
+        <strong>Confidentiality &amp; Audit Notice:</strong> Every view is logged to the signed-in Google account and watermarked across all 15 pages.
+      </div>
+    </div>
+  </div>
+
+  <!-- OWNER ACCESS & AUDIT MODAL -->
+  <div id="adminModal" class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="adminHeading">
+    <div class="admin-card">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <span class="kicker">Owner Control Panel</span>
+          <h2 id="adminHeading" style="font-size: 13pt;">Circle Access &amp; Audit Log</h2>
+        </div>
+        <button type="button" id="closeAdminBtn" class="mini-btn">Close</button>
+      </div>
+
+      <div class="admin-section">
+        <div style="font-weight: 700; font-size: 8.5pt; color: #46142A; margin-bottom: 6px;">Add / Pre-Approve Email</div>
+        <div style="display: flex; gap: 8px;">
+          <input id="adminAddEmail" type="email" class="auth-input" placeholder="investor@firm.com" style="padding: 7px 10px; font-size: 8.5pt;">
+          <button type="button" id="adminAddBtn" class="mini-btn approve" style="padding: 7px 14px; white-space: nowrap;">Approve Email</button>
+        </div>
+      </div>
+
+      <div class="admin-section">
+        <div style="font-weight: 700; font-size: 8.5pt; color: #46142A; margin-bottom: 4px;">Pending Access Requests (<span id="pendingCount">0</span>)</div>
+        <div id="pendingList" style="font-size: 8.2pt; color: #6B5B62;">No pending requests.</div>
+      </div>
+
+      <div class="admin-section">
+        <div style="font-weight: 700; font-size: 8.5pt; color: #46142A; margin-bottom: 4px;">Approved Circle Members (<span id="approvedCount">0</span>)</div>
+        <div id="approvedList" style="font-size: 8.2pt; color: #6B5B62;">Loading...</div>
+      </div>
+
+      <div class="admin-section">
+        <div style="font-weight: 700; font-size: 8.5pt; color: #46142A; margin-bottom: 4px;">Recent View Audit Log</div>
+        <div id="auditLogList" style="font-size: 8.2pt; color: #6B5B62;">No recorded views yet.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROTECTED DOCUMENT WRAPPER -->
+  <div id="protectedDoc" class="protected-doc locked">
+
+    <!-- STICKY SESSION & EXPORT BAR -->
+    <div class="viewer-bar">
+      <div class="viewer-user">
+        <span class="viewer-dot"></span>
+        <span>Signed in via Google as <strong id="viewerIdentity" style="color: #ffffff;"></strong></span>
+      </div>
+      <div class="viewer-actions">
+        <button type="button" id="manageAccessBtn" class="viewer-btn" style="display: none;">Manage Access &amp; Logs</button>
+        <button type="button" id="printPdfBtn" class="viewer-btn primary">Print / Save PDF</button>
+        <button type="button" id="signOutBtn" class="viewer-btn">Lock &amp; Sign Out</button>
+      </div>
+    </div>
+
+    <!-- PROTECTED CONTENT CONTAINER: Populated strictly from Firestore after Google Sign-In + Allowlist verification -->
+    <div id="whitepaperPagesContainer"></div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInAnonymously,
+      signInWithCustomToken,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      collection
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /**
+     * OWNER & ACCESS CONFIGURATION
+     * Paste your Firebase web app config object into MY_FIREBASE_CONFIG below.
+     * Note: Zero whitepaper content is stored in this HTML file—it is fetched
+     * from Firestore ONLY after Google Sign-In and allowlist verification.
+     */
+    const OWNER_EMAILS = [
+      'dilip.verada@gmail.com',
+      'dilip.pc@gmail.com'
+    ];
+
+    const DEFAULT_APPROVED_EMAILS = [
+      'dilip.verada@gmail.com',
+      'dilip.pc@gmail.com'
+    ];
+
+    const MY_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyCXwWQIrrkHomF5poPG74Qou-_i5027eDo",
+      authDomain: "verada-holdings-portal.firebaseapp.com",
+      projectId: "verada-holdings-portal",
+      storageBucket: "verada-holdings-portal.firebasestorage.app",
+      messagingSenderId: "501604750512",
+      appId: "1:501604750512:web:db487f05e6ddf520275775",
+      measurementId: "G-DT8KCJ5PDP"
+    };
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'verada-whitepaper-portal';
+    const firebaseConfig = typeof __firebase_config !== 'undefined'
+      ? JSON.parse(__firebase_config)
+      : (MY_FIREBASE_CONFIG.apiKey !== "PASTE_YOUR_API_KEY_HERE" ? MY_FIREBASE_CONFIG : null);
+
+    const authGate = document.getElementById('authGate');
+    const signInPanel = document.getElementById('signInPanel');
+    const googleSignInBtn = document.getElementById('googleSignInBtn');
+    const showRequestBtn = document.getElementById('showRequestBtn');
+    const requestForm = document.getElementById('requestForm');
+    const backToSignInBtn = document.getElementById('backToSignInBtn');
+    const authError = document.getElementById('authError');
+    const authSuccess = document.getElementById('authSuccess');
+    const protectedDoc = document.getElementById('protectedDoc');
+    const whitepaperPagesContainer = document.getElementById('whitepaperPagesContainer');
+    const viewerIdentity = document.getElementById('viewerIdentity');
+    const manageAccessBtn = document.getElementById('manageAccessBtn');
+    const adminModal = document.getElementById('adminModal');
+    const closeAdminBtn = document.getElementById('closeAdminBtn');
+    const adminAddEmail = document.getElementById('adminAddEmail');
+    const adminAddBtn = document.getElementById('adminAddBtn');
+    const printPdfBtn = document.getElementById('printPdfBtn');
+    const signOutBtn = document.getElementById('signOutBtn');
+
+    let app = null;
+    let auth = null;
+    let db = null;
+    let approvedCache = new Set(DEFAULT_APPROVED_EMAILS.map(e => e.toLowerCase()));
+    let currentGoogleUser = null;
+
+    function showError(msg) {
+      authSuccess.style.display = 'none';
+      authError.textContent = msg;
+      authError.style.display = 'block';
+    }
+
+    function showSuccess(msg) {
+      authError.style.display = 'none';
+      authSuccess.textContent = msg;
+      authSuccess.style.display = 'block';
+    }
+
+    function applyRecipientWatermark(email) {
+      const timestamp = new Date().toLocaleDateString('en-GB', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric'
+      });
+      const label = `ISSUED TO: ${email.toUpperCase()} (${timestamp})`;
+      document.querySelectorAll('.watermark-banner').forEach((el) => {
+        el.textContent = label;
+      });
+    }
+
+    function isOwner(email) {
+      return OWNER_EMAILS.map(e => e.toLowerCase()).includes((email || '').toLowerCase());
+    }
+
+    function isApproved(email) {
+      const norm = (email || '').trim().toLowerCase();
+      return isOwner(norm) || approvedCache.has(norm);
+    }
+
+    async function unlockDocument(user) {
+      const email = user.email;
+
+      if (!db || !auth?.currentUser) {
+        showError('Database connection unavailable.');
+        return;
+      }
+
+      // Fetch protected whitepaper HTML directly from Firestore (enforced by Firestore Security Rules)
+      try {
+        const contentRef = doc(db, 'artifacts', appId, 'public', 'data', 'whitepaper_protected_content', 'latest');
+        const contentSnap = await getDoc(contentRef);
+
+        if (!contentSnap.exists() || !contentSnap.data().html) {
+          showError(
+            isOwner(email)
+              ? 'Whitepaper content has not yet been uploaded to Firestore document: artifacts/verada-whitepaper-portal/public/data/whitepaper_protected_content/latest'
+              : 'The whitepaper document is currently being updated. Please contact Verada Holdings.'
+          );
+          return;
+        }
+
+        whitepaperPagesContainer.innerHTML = contentSnap.data().html;
+      } catch (err) {
+        showError('Access denied by server security rules. Your Google account is not authorised to read this document.');
+        return;
+      }
+
+      viewerIdentity.textContent = email;
+      applyRecipientWatermark(email);
+      manageAccessBtn.style.display = isOwner(email) ? 'inline-block' : 'none';
+      authGate.style.display = 'none';
+      protectedDoc.classList.remove('locked');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+
+      // Record access audit log in Firestore
+      try {
+        await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'whitepaper_access_logs'), {
+          email,
+          name: user.displayName || '',
+          uid: user.uid,
+          openedAt: new Date().toISOString()
+        });
+      } catch (err) {
+        console.warn('Audit log write skipped:', err);
+      }
+    }
+
+    function lockDocument() {
+      whitepaperPagesContainer.innerHTML = '';
+      protectedDoc.classList.add('locked');
+      authGate.style.display = 'flex';
+      adminModal.classList.remove('open');
+    }
+
+    // Initialize Firebase if configured
+    async function initServices() {
+      if (!firebaseConfig) return;
+      app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      db = getFirestore(app);
+
+      // Ensure baseline auth session for public allowlist / request queue
+      if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+        await signInWithCustomToken(auth, __initial_auth_token);
+      } else if (!auth.currentUser) {
+        await signInAnonymously(auth);
+      }
+
+      // Listen to live approved emails list
+      const approvedCol = collection(db, 'artifacts', appId, 'public', 'data', 'whitepaper_approved_users');
+      onSnapshot(approvedCol, (snapshot) => {
+        const nextSet = new Set(DEFAULT_APPROVED_EMAILS.map(e => e.toLowerCase()));
+        const items = [];
+        snapshot.forEach((docSnap) => {
+          const data = docSnap.data();
+          if (data.email) {
+            nextSet.add(data.email.toLowerCase());
+            items.push({ id: docSnap.id, ...data });
+          }
+        });
+        approvedCache = nextSet;
+        renderApprovedList(items);
+
+        // Re-evaluate active Google user if approval status changed live
+        if (currentGoogleUser && currentGoogleUser.email) {
+          if (isApproved(currentGoogleUser.email)) {
+            unlockDocument(currentGoogleUser);
+          } else {
+            lockDocument();
+            showError(`Your Google account (${currentGoogleUser.email}) is not yet approved. Submit an access request below to notify the owner.`);
+          }
+        }
+      }, (err) => console.error('Approved users listener error:', err));
+
+      // Listen to pending requests & audit logs (for Owner Console)
+      const requestsCol = collection(db, 'artifacts', appId, 'public', 'data', 'whitepaper_access_requests');
+      onSnapshot(requestsCol, (snapshot) => {
+        const requests = [];
+        snapshot.forEach((docSnap) => requests.push({ id: docSnap.id, ...docSnap.data() }));
+        requests.sort((a, b) => (b.requestedAt || '').localeCompare(a.requestedAt || ''));
+        renderPendingRequests(requests);
+      }, (err) => console.error('Requests listener error:', err));
+
+      const logsCol = collection(db, 'artifacts', appId, 'public', 'data', 'whitepaper_access_logs');
+      onSnapshot(logsCol, (snapshot) => {
+        const logs = [];
+        snapshot.forEach((docSnap) => logs.push({ id: docSnap.id, ...docSnap.data() }));
+        logs.sort((a, b) => (b.openedAt || '').localeCompare(a.openedAt || ''));
+        renderAuditLogs(logs);
+      }, (err) => console.error('Audit logs listener error:', err));
+    }
+
+    function renderPendingRequests(requests) {
+      const pending = requests.filter(r => r.status !== 'approved');
+      document.getElementById('pendingCount').textContent = pending.length;
+      const container = document.getElementById('pendingList');
+      if (!pending.length) {
+        container.textContent = 'No pending requests.';
+        return;
+      }
+      container.innerHTML = pending.map(r => `
+        <div class="admin-row">
+          <div>
+            <strong>${r.name || 'Applicant'}</strong> (${r.email})<br>
+            <span style="color:#6B5B62;">${r.organisation || ''} ${r.note ? '• ' + r.note : ''}</span>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <span class="badge-pending">Pending</span>
+            <button type="button" class="mini-btn approve" data-approve-id="${r.id}" data-approve-email="${r.email}">Approve</button>
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('[data-approve-email]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const email = btn.getAttribute('data-approve-email').toLowerCase();
+          const reqId = btn.getAttribute('data-approve-id');
+          if (!db || !auth?.currentUser) return;
+          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'whitepaper_approved_users', email), {
+            email,
+            approvedAt: new Date().toISOString()
+          });
+          await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'whitepaper_access_requests', reqId), {
+            status: 'approved'
+          });
+        });
+      });
+    }
+
+    function renderApprovedList(items) {
+      const allEmails = Array.from(approvedCache);
+      document.getElementById('approvedCount').textContent = allEmails.length;
+      const container = document.getElementById('approvedList');
+      container.innerHTML = allEmails.map(email => `
+        <div class="admin-row">
+          <div><strong>${email}</strong> ${isOwner(email) ? '<span class="badge-approved">Owner</span>' : ''}</div>
+          ${isOwner(email) ? '' : `<button type="button" class="mini-btn revoke" data-revoke-email="${email}">Revoke</button>`}
+        </div>
+      `).join('');
+
+      container.querySelectorAll('[data-revoke-email]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const email = btn.getAttribute('data-revoke-email');
+          if (!db || !auth?.currentUser) return;
+          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'whitepaper_approved_users', email));
+        });
+      });
+    }
+
+    function renderAuditLogs(logs) {
+      const container = document.getElementById('auditLogList');
+      if (!logs.length) {
+        container.textContent = 'No recorded views yet.';
+        return;
+      }
+      container.innerHTML = logs.slice(0, 20).map(l => `
+        <div class="admin-row">
+          <div><strong>${l.email}</strong> ${l.name ? '(' + l.name + ')' : ''}</div>
+          <div style="color:#6B5B62; font-size:7.6pt;">${new Date(l.openedAt).toLocaleString('en-GB')}</div>
+        </div>
+      `).join('');
+    }
+
+    // UI Event Listeners
+    showRequestBtn.addEventListener('click', () => {
+      signInPanel.style.display = 'none';
+      requestForm.style.display = 'block';
+      authError.style.display = 'none';
+      authSuccess.style.display = 'none';
+    });
+
+    backToSignInBtn.addEventListener('click', () => {
+      requestForm.style.display = 'none';
+      signInPanel.style.display = 'block';
+      authError.style.display = 'none';
+      authSuccess.style.display = 'none';
+    });
+
+    googleSignInBtn.addEventListener('click', async () => {
+      authError.style.display = 'none';
+      authSuccess.style.display = 'none';
+
+      if (!auth) {
+        showError('Google Sign-In requires Firebase Authentication configuration on your hosted domain.');
+        return;
+      }
+
+      try {
+        const provider = new GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: 'select_account' });
+        const result = await signInWithPopup(auth, provider);
+        currentGoogleUser = result.user;
+
+        if (isApproved(currentGoogleUser.email)) {
+          await unlockDocument(currentGoogleUser);
+        } else {
+          document.getElementById('reqEmail').value = currentGoogleUser.email || '';
+          document.getElementById('reqName').value = currentGoogleUser.displayName || '';
+          showError(`Signed in as ${currentGoogleUser.email}, which is not yet on the approved list. Click "Request Access to Whitepaper" below to request entry.`);
+        }
+      } catch (err) {
+        if (err.code !== 'auth/popup-closed-by-user') {
+          showError(`Google Sign-In could not complete (${err.message}).`);
+        }
+      }
+    });
+
+    requestForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('reqName').value.trim();
+      const email = document.getElementById('reqEmail').value.trim().toLowerCase();
+      const organisation = document.getElementById('reqOrg').value.trim();
+      const note = document.getElementById('reqNote').value.trim();
+
+      if (!name || !email || !email.includes('@') || !organisation) {
+        showError('Please enter your full name, valid email address, and organisation.');
+        return;
+      }
+
+      if (db && auth?.currentUser) {
+        try {
+          await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'whitepaper_access_requests'), {
+            name,
+            email,
+            organisation,
+            note,
+            status: 'pending',
+            requestedAt: new Date().toISOString()
+          });
+          requestForm.reset();
+          requestForm.style.display = 'none';
+          signInPanel.style.display = 'block';
+          showSuccess(`Access request submitted for ${email}. Once approved by Verada Holdings, sign in with your Google account to open the whitepaper.`);
+        } catch (err) {
+          showError('Unable to submit request right now. Please try again.');
+        }
+      } else {
+        showSuccess(`Request recorded for ${email}.`);
+      }
+    });
+
+    manageAccessBtn.addEventListener('click', () => adminModal.classList.add('open'));
+    closeAdminBtn.addEventListener('click', () => adminModal.classList.remove('open'));
+
+    adminAddBtn.addEventListener('click', async () => {
+      const email = adminAddEmail.value.trim().toLowerCase();
+      if (!email || !email.includes('@') || !db || !auth?.currentUser) return;
+      await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'whitepaper_approved_users', email), {
+        email,
+        approvedAt: new Date().toISOString()
+      });
+      adminAddEmail.value = '';
+    });
+
+    printPdfBtn.addEventListener('click', () => window.print());
+
+    signOutBtn.addEventListener('click', async () => {
+      currentGoogleUser = null;
+      if (auth) {
+        await signOut(auth);
+        await signInAnonymously(auth);
+      }
+      lockDocument();
+    });
+
+    initServices();
+  </script>
+</body>
+</html>
