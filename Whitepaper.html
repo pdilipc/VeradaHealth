@@ -1294,6 +1294,7 @@
     let db = null;
     let approvedCache = new Set(DEFAULT_APPROVED_EMAILS.map(e => e.toLowerCase()));
     let currentGoogleUser = null;
+    let ownerListenersAttached = false;
 
     function showError(msg) {
       authSuccess.style.display = 'none';
@@ -1328,6 +1329,27 @@
       return isOwner(norm) || approvedCache.has(norm);
     }
 
+    function attachOwnerListeners() {
+      if (ownerListenersAttached || !db) return;
+      ownerListenersAttached = true;
+
+      const requestsCol = collection(db, 'whitepaper_access_requests');
+      onSnapshot(requestsCol, (snapshot) => {
+        const requests = [];
+        snapshot.forEach((docSnap) => requests.push({ id: docSnap.id, ...docSnap.data() }));
+        requests.sort((a, b) => (b.requestedAt || '').localeCompare(a.requestedAt || ''));
+        renderPendingRequests(requests);
+      }, (err) => console.warn('Requests listener skipped:', err.message));
+
+      const logsCol = collection(db, 'whitepaper_access_logs');
+      onSnapshot(logsCol, (snapshot) => {
+        const logs = [];
+        snapshot.forEach((docSnap) => logs.push({ id: docSnap.id, ...docSnap.data() }));
+        logs.sort((a, b) => (b.openedAt || '').localeCompare(a.openedAt || ''));
+        renderAuditLogs(logs);
+      }, (err) => console.warn('Audit logs listener skipped:', err.message));
+    }
+
     async function unlockDocument(user) {
       const email = user.email;
 
@@ -1352,13 +1374,20 @@
 
         whitepaperPagesContainer.innerHTML = contentSnap.data().html;
       } catch (err) {
-        showError('Access denied by server security rules. Your Google account is not authorised to read this document.');
+        showError('Access denied by server security rules (' + err.code + '). Ensure your Firestore Rules are published and your Google account is authorised.');
         return;
       }
 
       viewerIdentity.textContent = email;
       applyRecipientWatermark(email);
-      manageAccessBtn.style.display = isOwner(email) ? 'inline-block' : 'none';
+
+      if (isOwner(email)) {
+        manageAccessBtn.style.display = 'inline-block';
+        attachOwnerListeners();
+      } else {
+        manageAccessBtn.style.display = 'none';
+      }
+
       authGate.style.display = 'none';
       protectedDoc.classList.remove('locked');
       window.scrollTo({ top: 0, behavior: 'instant' });
@@ -1372,7 +1401,62 @@
           openedAt: new Date().toISOString()
         });
       } catch (err) {
-        console.warn('Audit log write skipped:', err);
+        console.warn('Audit log write skipped:', err.message);
+      }
+    }
+
+    function lockDocument() {
+      whitepaperPagesContainer.innerHTML = '';
+      protectedDoc.classList.add('locked');
+      authGate.style.display = 'flex';
+      adminModal.classList.remove('open');
+    }
+
+    // Initialize Firebase if configured
+    async function initServices() {
+      if (!firebaseConfig) {
+        showError('Firebase configuration is missing.');
+        return;
+      }
+      try {
+        app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        // Ensure baseline auth session for public allowlist / request queue
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else if (!auth.currentUser) {
+          await signInAnonymously(auth);
+        }
+
+        // Listen to live approved emails list (readable by any authenticated user)
+        const approvedCol = collection(db, 'whitepaper_approved_users');
+        onSnapshot(approvedCol, (snapshot) => {
+          const nextSet = new Set(DEFAULT_APPROVED_EMAILS.map(e => e.toLowerCase()));
+          const items = [];
+          snapshot.forEach((docSnap) => {
+            const data = docSnap.data();
+            if (data.email) {
+              nextSet.add(data.email.toLowerCase());
+              items.push({ id: docSnap.id, ...data });
+            }
+          });
+          approvedCache = nextSet;
+          renderApprovedList(items);
+
+          // Re-evaluate active Google user if approval status changed live
+          if (currentGoogleUser && currentGoogleUser.email) {
+            if (isApproved(currentGoogleUser.email)) {
+              unlockDocument(currentGoogleUser);
+            } else {
+              lockDocument();
+              showError(`Your Google account (${currentGoogleUser.email}) is not yet approved. Submit an access request below to notify the owner.`);
+            }
+          }
+        }, (err) => console.warn('Approved users listener warning:', err.message));
+      } catch (err) {
+        showError('Portal initialization error: ' + err.message);
       }
     }
 
@@ -1498,26 +1582,6 @@
       });
     }
 
-    function renderApprovedList(items) {
-      const allEmails = Array.from(approvedCache);
-      document.getElementById('approvedCount').textContent = allEmails.length;
-      const container = document.getElementById('approvedList');
-      container.innerHTML = allEmails.map(email => `
-        <div class="admin-row">
-          <div><strong>${email}</strong> ${isOwner(email) ? '<span class="badge-approved">Owner</span>' : ''}</div>
-          ${isOwner(email) ? '' : `<button type="button" class="mini-btn revoke" data-revoke-email="${email}">Revoke</button>`}
-        </div>
-      `).join('');
-
-      container.querySelectorAll('[data-revoke-email]').forEach(btn => {
-        btn.addEventListener('click', async () => {
-          const email = btn.getAttribute('data-revoke-email');
-          if (!db || !auth?.currentUser) return;
-          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'whitepaper_approved_users', email));
-        });
-      });
-    }
-
     function renderAuditLogs(logs) {
       const container = document.getElementById('auditLogList');
       if (!logs.length) {
@@ -1588,8 +1652,11 @@
         return;
       }
 
-      if (db && auth?.currentUser) {
+      if (db && auth) {
         try {
+          if (!auth.currentUser) {
+            await signInAnonymously(auth);
+          }
           await addDoc(collection(db, 'whitepaper_access_requests'), {
             name,
             email,
@@ -1603,7 +1670,7 @@
           signInPanel.style.display = 'block';
           showSuccess(`Access request submitted for ${email}. Once approved by Verada Holdings, sign in with your Google account to open the whitepaper.`);
         } catch (err) {
-          showError('Unable to submit request right now. Please try again.');
+          showError(`Unable to submit request (${err.code || err.message}). Please check Firestore Rules.`);
         }
       } else {
         showSuccess(`Request recorded for ${email}.`);
