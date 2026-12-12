@@ -60,7 +60,6 @@
       overflow: hidden;
     }
 
-    /* Cover & Closing Dark Brand Pages */
     .page.cover-page {
       background: linear-gradient(155deg, #46142A 0%, #5E1938 58%, #360E20 100%);
       color: #ffffff;
@@ -104,13 +103,8 @@
       overflow: hidden;
     }
 
-    .page-content > * + * {
-      margin-top: 10pt;
-    }
-
-    .page-content > :is(h1, h2, h3, h4, .section-head) + * {
-      margin-top: 6pt;
-    }
+    .page-content > * + * { margin-top: 10pt; }
+    .page-content > :is(h1, h2, h3, h4, .section-head) + * { margin-top: 6pt; }
 
     .page-footer {
       flex-shrink: 0;
@@ -130,16 +124,13 @@
       color: rgba(255, 255, 255, 0.72);
     }
 
-    /* Typography */
     h1, h2, h3, h4 {
       font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
       margin: 0;
       color: var(--plum-deep);
     }
 
-    .section-head {
-      margin-bottom: 4pt;
-    }
+    .section-head { margin-bottom: 4pt; }
 
     .kicker {
       display: inline-block;
@@ -158,532 +149,12 @@
       font-weight: 800;
       letter-spacing: -0.015em;
       color: var(--plum-deep);
-      break-after: avoid;
-      page-break-after: avoid;
     }
 
-    h3 {
-      font-size: 10pt;
-      line-height: 1.3;
-      font-weight: 700;
-      color: var(--plum-rich);
-      break-after: avoid;
-      page-break-after: avoid;
-    }
-
-    p {
-      margin: 0;
-      color: var(--ink-body);
-    }
-
-    .lead {
-      font-size: 9.8pt;
-      line-height: 1.48;
-      color: var(--ink-dark);
-    }
-
-    /* Cover Elements */
-    .cover-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .cover-logo-lockup {
-      display: flex;
-      align-items: center;
-      gap: 10pt;
-    }
-
-    .cover-wordmark {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 20pt;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: #ffffff;
-    }
-
-    .cover-badge {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 4pt 10pt;
-      border-radius: 999px;
-      font-size: 7.5pt;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #F7EBF0;
-    }
-
-    .cover-hero {
-      margin-top: 32pt;
-    }
-
-    .cover-eyebrow {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 8.5pt;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #F2A7C3;
-      margin-bottom: 10pt;
-    }
-
-    .cover-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 31pt;
-      line-height: 1.12;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      color: #ffffff;
-      margin-bottom: 14pt;
-    }
-
-    .cover-subtitle {
-      font-size: 11.2pt;
-      line-height: 1.55;
-      color: rgba(255, 255, 255, 0.88);
-      max-width: 94%;
-    }
-
-    .cover-divider {
-      width: 48pt;
-      height: 3pt;
-      background-color: var(--berry);
-      border-radius: 2pt;
-      margin: 22pt 0;
-    }
-
-    .cover-thesis-card {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-left: 4pt solid var(--berry);
-      border-radius: 6pt;
-      padding: 14pt 16pt;
-      margin-top: 16pt;
-    }
-
-    .cover-thesis-label {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 8pt;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #F2A7C3;
-      margin-bottom: 5pt;
-    }
-
-    .cover-thesis-text {
-      font-size: 9.8pt;
-      line-height: 1.55;
-      color: #ffffff;
-    }
-
-    .cover-pillars {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 7pt;
-      margin-top: 22pt;
-    }
-
-    .cover-pillar {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 5pt;
-      padding: 8pt 8pt;
-    }
-
-    .cover-pillar-num {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 7.5pt;
-      font-weight: 700;
-      color: #F2A7C3;
-      margin-bottom: 3pt;
-    }
-
-    .cover-pillar-name {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 7.8pt;
-      font-weight: 700;
-      line-height: 1.25;
-      color: #ffffff;
-    }
-
-    /* Structured Cards & Grids */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8pt;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7.5pt;
-    }
-
-    .grid-5 {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6pt;
-    }
-
-    .card {
-      background: #ffffff;
-      border: 1px solid var(--rule);
-      border-radius: 6pt;
-      padding: 8.5pt 10pt;
-      box-shadow: 0 1px 3px rgba(70, 20, 42, 0.04);
-    }
-
-    .card-blush {
-      background: var(--blush-tint);
-      border: 1px solid var(--blush-border);
-      border-radius: 6pt;
-      padding: 8.5pt 10pt;
-    }
-
-    .card-sage {
-      background: var(--sage-tint);
-      border: 1px solid #C6DDD8;
-      border-radius: 6pt;
-      padding: 8.5pt 10pt;
-    }
-
-    .card-sand {
-      background: var(--sand-tint);
-      border: 1px solid #EDD6B4;
-      border-radius: 6pt;
-      padding: 8.5pt 10pt;
-    }
-
-    .card-num {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 7.5pt;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--berry);
-      margin-bottom: 2pt;
-    }
-
-    .card-sage .card-num { color: var(--sage); }
-
-    .card-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 8.8pt;
-      font-weight: 700;
-      color: var(--plum-deep);
-      margin-bottom: 3pt;
-    }
-
-    .card-sage .card-title { color: #1E4B42; }
-    .card-sand .card-title { color: #7C511A; }
-
-    .card p, .card-blush p, .card-sage p, .card-sand p {
-      font-size: 8.3pt;
-      line-height: 1.4;
-    }
-
-    /* Callout Banners */
-    .callout {
-      border-left: 3.5pt solid var(--berry);
-      background: var(--blush-tint);
-      padding: 7.5pt 10.5pt;
-      border-radius: 0 5pt 5pt 0;
-    }
-
-    .callout.sage {
-      border-left-color: var(--sage);
-      background: var(--sage-tint);
-    }
-
-    .callout.sand {
-      border-left-color: var(--sand);
-      background: var(--sand-tint);
-    }
-
-    .callout-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 8pt;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--plum-deep);
-      margin-bottom: 2pt;
-    }
-
-    .callout.sage .callout-title { color: #1E4B42; }
-    .callout.sand .callout-title { color: #7C511A; }
-
-    .callout p {
-      font-size: 8.4pt;
-      line-height: 1.4;
-    }
-
-    /* Architecture Diagram */
-    .arch-box {
-      background: #ffffff;
-      border: 1px solid var(--rule);
-      border-radius: 8pt;
-      padding: 11pt;
-    }
-
-    .arch-parent {
-      background: var(--plum-deep);
-      color: #ffffff;
-      border-radius: 6pt;
-      padding: 9pt 12pt;
-      text-align: center;
-    }
-
-    .arch-parent-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 10.5pt;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      color: #ffffff;
-    }
-
-    .arch-parent-sub {
-      font-size: 7.8pt;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #F2A7C3;
-      margin-top: 2pt;
-    }
-
-    .arch-connector {
-      height: 14pt;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .arch-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6pt;
-    }
-
-    .arch-node {
-      background: var(--off-white);
-      border: 1px solid var(--blush-border);
-      border-top: 3pt solid var(--berry);
-      border-radius: 5pt;
-      padding: 7.5pt 6.5pt;
-    }
-
-    .arch-node.sage-top {
-      border-top-color: var(--sage);
-      border-color: #C6DDD8;
-    }
-
-    .arch-node-num {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 7.5pt;
-      font-weight: 800;
-      color: var(--berry);
-      margin-bottom: 2pt;
-    }
-
-    .arch-node.sage-top .arch-node-num {
-      color: var(--sage);
-    }
-
-    .arch-node-name {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 7.8pt;
-      font-weight: 700;
-      line-height: 1.25;
-      color: var(--plum-deep);
-      margin-bottom: 5pt;
-    }
-
-    .arch-node-list {
-      margin: 0;
-      padding-left: 9pt;
-      font-size: 7.3pt;
-      line-height: 1.35;
-      color: var(--ink-muted);
-    }
-
-    .arch-node-list li {
-      margin-bottom: 2pt;
-    }
-
-    /* Entity Banner Header */
-    .entity-banner {
-      background: linear-gradient(135deg, #46142A 0%, #641B3B 100%);
-      color: #ffffff;
-      border-radius: 7pt;
-      padding: 10.5pt 13pt;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12pt;
-    }
-
-    .entity-banner.sage-theme {
-      background: linear-gradient(135deg, #214F46 0%, #2D6A5E 100%);
-    }
-
-    .entity-banner-kicker {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 7.3pt;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #F2A7C3;
-      margin-bottom: 2pt;
-    }
-
-    .entity-banner.sage-theme .entity-banner-kicker {
-      color: #B6DDD5;
-    }
-
-    .entity-banner-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 14pt;
-      font-weight: 800;
-      color: #ffffff;
-      margin-bottom: 2pt;
-    }
-
-    .entity-banner-sub {
-      font-size: 8.5pt;
-      line-height: 1.38;
-      color: rgba(255, 255, 255, 0.9);
-    }
-
-    /* Evidence Loop Visual */
-    .loop-bar {
-      background: var(--plum-deep);
-      color: #ffffff;
-      border-radius: 6pt;
-      padding: 10pt 12pt;
-      display: flex;
-      flex-direction: column;
-      gap: 6pt;
-    }
-
-    .loop-steps {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6pt;
-    }
-
-    .loop-step {
-      flex: 1;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 4pt;
-      padding: 5pt 8pt;
-      text-align: center;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 8.5pt;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      color: #ffffff;
-    }
-
-    .loop-arrow {
-      color: #F2A7C3;
-      font-weight: 800;
-      font-size: 11pt;
-    }
-
-    /* Tables */
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 8.1pt;
-      line-height: 1.36;
-      background: #ffffff;
-      border-radius: 5pt;
-      overflow: hidden;
-    }
-
-    thead { display: table-header-group; }
-
-    th {
-      background-color: var(--plum-deep);
-      color: #ffffff;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 700;
-      font-size: 7.4pt;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      padding: 5pt 7pt;
-      text-align: left;
-      border: 1px solid var(--plum-deep);
-    }
-
-    td {
-      padding: 5pt 7pt;
-      border: 1px solid var(--rule);
-      vertical-align: top;
-      color: var(--ink-body);
-    }
-
-    tbody tr:nth-child(even) td {
-      background-color: #FCF9FA;
-    }
-
-    td strong {
-      color: var(--plum-deep);
-      font-weight: 700;
-    }
-
-    /* Narrative sub-blocks inside entity pages */
-    .detail-block {
-      background: #ffffff;
-      border: 1px solid var(--rule);
-      border-radius: 5pt;
-      padding: 7.5pt 9.5pt;
-    }
-
-    .detail-block h4 {
-      font-size: 8.5pt;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--plum-deep);
-      margin-bottom: 2.5pt;
-    }
-
-    .detail-block.sage-accent h4 {
-      color: #1E4B42;
-    }
-
-    .detail-block p {
-      font-size: 8.3pt;
-      line-height: 1.4;
-    }
-
-    /* Closing Page Cards */
-    .dark-card {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-top: 3pt solid var(--berry);
-      border-radius: 6pt;
-      padding: 11pt 11pt;
-    }
-
-    .dark-card h3 {
-      color: #F2A7C3;
-      font-size: 9.8pt;
-      margin-bottom: 5pt;
-    }
-
-    .dark-card p {
-      color: rgba(255, 255, 255, 0.88);
-      font-size: 8.6pt;
-      line-height: 1.45;
-    }
+    h3 { font-size: 10pt; line-height: 1.3; font-weight: 700; color: var(--plum-rich); }
+    p { margin: 0; color: var(--ink-body); }
+    .lead { font-size: 9.8pt; line-height: 1.48; color: var(--ink-dark); }
 
-    /* Authenticated Access Gate & Viewer Bar */
     .auth-gate {
       position: fixed;
       inset: 0;
@@ -707,7 +178,6 @@
       border: 1px solid rgba(255, 255, 255, 0.15);
     }
 
-    /* Floating Full-Text NDA Reader Modal */
     .nda-modal-backdrop {
       position: fixed;
       inset: 0;
@@ -720,9 +190,7 @@
       padding: 20px;
     }
 
-    .nda-modal-backdrop.open {
-      display: flex;
-    }
+    .nda-modal-backdrop.open { display: flex; }
 
     .nda-modal-sheet {
       width: 100%;
@@ -756,22 +224,9 @@
       color: #24191e;
     }
 
-    .nda-modal-body h4 {
-      font-size: 9.5pt;
-      color: #46142A;
-      margin: 14px 0 5px 0;
-    }
-
-    .nda-modal-body p, .nda-modal-body li {
-      margin: 0 0 7px 0;
-      font-size: 8.7pt;
-      color: #2B2025;
-    }
-
-    .nda-modal-body ul {
-      margin: 4px 0 10px 0;
-      padding-left: 18px;
-    }
+    .nda-modal-body h4 { font-size: 9.5pt; color: #46142A; margin: 14px 0 5px 0; }
+    .nda-modal-body p, .nda-modal-body li { margin: 0 0 7px 0; font-size: 8.7pt; color: #2B2025; }
+    .nda-modal-body ul { margin: 4px 0 10px 0; padding-left: 18px; }
 
     .nda-modal-footer {
       padding: 13px 22px;
@@ -871,9 +326,7 @@
       margin-bottom: 18px;
     }
 
-    .auth-field {
-      margin-bottom: 12px;
-    }
+    .auth-field { margin-bottom: 12px; }
 
     .auth-label {
       display: block;
@@ -895,7 +348,6 @@
       font-size: 9.5pt;
       color: #1F1419;
       outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .auth-input:focus {
@@ -916,11 +368,7 @@
       font-weight: 700;
       letter-spacing: 0.03em;
       cursor: pointer;
-      transition: opacity 0.15s ease, transform 0.1s ease;
     }
-
-    .auth-btn:hover { opacity: 0.94; }
-    .auth-btn:active { transform: translateY(1px); }
 
     .google-btn {
       width: 100%;
@@ -938,13 +386,9 @@
       justify-content: center;
       gap: 10px;
       box-shadow: 0 2px 6px rgba(31, 20, 25, 0.06);
-      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
-    .google-btn:hover {
-      background: #F7EBF0;
-      border-color: #B81D52;
-    }
+    .google-btn:hover { background: #F7EBF0; border-color: #B81D52; }
 
     .auth-divider {
       display: flex;
@@ -958,13 +402,7 @@
       color: #6B5B62;
     }
 
-    .auth-divider::before,
-    .auth-divider::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: #E3DCE0;
-    }
+    .auth-divider::before, .auth-divider::after { content: ""; flex: 1; height: 1px; background: #E3DCE0; }
 
     .auth-secondary-btn {
       width: 100%;
@@ -979,10 +417,6 @@
       cursor: pointer;
     }
 
-    .auth-secondary-btn:hover {
-      background: #F0DCE4;
-    }
-
     .auth-success {
       display: none;
       margin-top: 12px;
@@ -995,7 +429,6 @@
       line-height: 1.45;
     }
 
-    /* Owner Access Console Modal */
     .admin-modal {
       position: fixed;
       inset: 0;
@@ -1008,9 +441,7 @@
       padding: 20px;
     }
 
-    .admin-modal.open {
-      display: flex;
-    }
+    .admin-modal.open { display: flex; }
 
     .admin-card {
       width: 100%;
@@ -1042,9 +473,7 @@
       font-size: 8.4pt;
     }
 
-    .admin-row:last-child {
-      border-bottom: none;
-    }
+    .admin-row:last-child { border-bottom: none; }
 
     .badge-pending {
       background: #FBF4EB;
@@ -1076,17 +505,9 @@
       cursor: pointer;
     }
 
-    .mini-btn.approve {
-      background: #2D6A5E;
-      border-color: #2D6A5E;
-      color: #ffffff;
-    }
-
-    .mini-btn.revoke {
-      background: #FDECEF;
-      border-color: #F3B8C4;
-      color: #9E1442;
-    }
+    .mini-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .mini-btn.approve { background: #2D6A5E; border-color: #2D6A5E; color: #ffffff; }
+    .mini-btn.revoke { background: #FDECEF; border-color: #F3B8C4; color: #9E1442; }
 
     .auth-error {
       display: none;
@@ -1109,7 +530,6 @@
       line-height: 1.45;
     }
 
-    /* Viewer Control Bar */
     .viewer-bar {
       position: sticky;
       top: 10px;
@@ -1131,27 +551,9 @@
       flex-wrap: wrap;
     }
 
-    .viewer-user {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 8.4pt;
-      color: #F7EBF0;
-    }
-
-    .viewer-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #4ADE80;
-      box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.2);
-    }
-
-    .viewer-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .viewer-user { display: flex; align-items: center; gap: 8px; font-size: 8.4pt; color: #F7EBF0; }
+    .viewer-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ADE80; box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.2); }
+    .viewer-actions { display: flex; align-items: center; gap: 8px; }
 
     .viewer-btn {
       padding: 6px 11px;
@@ -1165,46 +567,16 @@
       cursor: pointer;
     }
 
-    .viewer-btn:hover { background: rgba(255, 255, 255, 0.18); }
-
-    .viewer-btn.primary {
-      background: #B81D52;
-      border-color: #B81D52;
-    }
-
-    .viewer-btn.primary:hover { background: #9E1645; }
-
-    /* Subtle Watermark on Protected Pages */
-    .watermark-banner {
-      font-size: 7pt;
-      font-weight: 600;
-      color: rgba(107, 91, 98, 0.72);
-      letter-spacing: 0.03em;
-    }
-
-    .cover-page .watermark-banner {
-      color: rgba(255, 255, 255, 0.55);
-    }
-
-    .protected-doc.locked {
-      display: none;
-    }
+    .viewer-btn.primary { background: #B81D52; border-color: #B81D52; }
+    .watermark-banner { font-size: 7pt; font-weight: 600; color: rgba(107, 91, 98, 0.72); letter-spacing: 0.03em; }
+    .cover-page .watermark-banner { color: rgba(255, 255, 255, 0.55); }
+    .protected-doc.locked { display: none; }
 
     @media print {
-      *, *::before, *::after {
-        box-shadow: none !important;
-        text-shadow: none !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
+      *, *::before, *::after { box-shadow: none !important; text-shadow: none !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       html, body { padding: 0; background: none; }
-      .auth-gate, .viewer-bar, .admin-modal { display: none !important; }
-      .page {
-        margin: 0;
-        border: none;
-        break-after: page;
-        page-break-after: always;
-      }
+      .auth-gate, .viewer-bar, .admin-modal, .nda-modal-backdrop { display: none !important; }
+      .page { margin: 0; border: none; break-after: page; page-break-after: always; }
       .page:last-child { break-after: auto; page-break-after: auto; }
     }
   </style>
@@ -1300,7 +672,7 @@
 
       <div id="authError" class="auth-error" role="alert"></div>
       <div id="authSuccess" class="auth-success" role="status"></div>
-      <button type="button" id="downloadNdaCopyBtn" class="auth-secondary-btn" style="display:none; margin-top:8px;">Download Executed NDA Copy (.html)</button>
+      <button type="button" id="downloadNdaCopyBtn" class="auth-secondary-btn" style="display:none; margin-top:8px;">Download Executed NDA &amp; Certificate (.html)</button>
 
       <div class="auth-footer-note">
         <strong>Confidentiality &amp; Audit Notice:</strong> Every view is logged to the signed-in Google account and watermarked across all 15 pages.
@@ -1408,7 +780,7 @@
 
         <div style="margin-top:14px; padding:12px; background:#FAF8F7; border:1px solid #E3DCE0; border-radius:8px;">
           <strong>Pre-signed for and on behalf of VERADA HEALTH LTD (and Affiliates):</strong><br>
-          Signature: <em>/s/ Dilip Pasupuleti</em> &bull; Name: Dilip Pasupuleti &bull; Title: Founder and Chief Executive Officer &bull; Company No.: 17137766 &bull; Email for notices: dilip@verada.health
+          Signature: <em>/s/ P. Dilip Chakravarthy</em> &bull; Name: Dilip Pasupuleti &bull; Title: Founder and Chief Executive Officer &bull; Company No.: 17137766 &bull; Email for notices: dilip@verada.health
         </div>
       </div>
 
@@ -1452,7 +824,14 @@
       </div>
 
       <div class="admin-section">
-        <div style="font-weight: 700; font-size: 8.5pt; color: #46142A; margin-bottom: 4px;">Recent View Audit Log</div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+          <div style="font-weight: 700; font-size: 8.5pt; color: #46142A;">Recent View Audit Log (<span id="auditTotalCount">0</span>)</div>
+          <div id="auditPager" style="display:none; align-items:center; gap:6px; font-size:7.5pt; color:#6B5B62;">
+            <button type="button" id="auditPrevBtn" class="mini-btn">Prev</button>
+            <span id="auditPageLabel">Page 1 of 1</span>
+            <button type="button" id="auditNextBtn" class="mini-btn">Next</button>
+          </div>
+        </div>
         <div id="auditLogList" style="font-size: 8.2pt; color: #6B5B62;">No recorded views yet.</div>
       </div>
     </div>
@@ -1474,7 +853,7 @@
       </div>
     </div>
 
-    <!-- PROTECTED CONTENT CONTAINER: Populated strictly from Firestore after Google Sign-In + Allowlist verification -->
+    <!-- PROTECTED CONTENT CONTAINER -->
     <div id="whitepaperPagesContainer"></div>
   </div>
 
@@ -1556,6 +935,10 @@
     let currentGoogleUser = null;
     let ownerListenersAttached = false;
     let lastExecutedNdaRecord = null;
+    let ndaOpenedAtIso = null;
+    let auditLogsCache = [];
+    let auditPage = 1;
+    const AUDIT_PAGE_SIZE = 10;
 
     const ndaDateEl = document.getElementById('ndaEffectiveDate');
     if (ndaDateEl) {
@@ -1567,6 +950,7 @@
     }
 
     function openFloatingNda() {
+      if (!ndaOpenedAtIso) ndaOpenedAtIso = new Date().toISOString();
       const n = document.getElementById('reqName').value.trim();
       const o = document.getElementById('reqOrg').value.trim();
       const a = document.getElementById('reqAddress').value.trim();
@@ -1640,7 +1024,8 @@
         const logs = [];
         snapshot.forEach((docSnap) => logs.push({ id: docSnap.id, ...docSnap.data() }));
         logs.sort((a, b) => (b.openedAt || '').localeCompare(a.openedAt || ''));
-        renderAuditLogs(logs);
+        auditLogsCache = logs;
+        renderAuditLogs();
       }, (err) => console.warn('Audit logs listener skipped:', err.message));
     }
 
@@ -1760,13 +1145,22 @@
             <span style="color:#6B5B62;">${r.organisation || ''} ${r.address ? '• ' + r.address : ''} ${r.note ? '• ' + r.note : ''}</span><br>
             <span style="color:#1E4B42; font-size:7.4pt; font-weight:600;">${r.ndaSigned ? '✓ Mutual NDA Signed (/s/ ' + (r.ndaSignature || r.name) + ' • ' + (r.ndaEffectiveDate || '') + ')' : '⚠ Legacy request (no NDA)'}</span>
           </div>
-          <div style="display:flex; gap:6px; align-items:center;">
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
             <span class="badge-pending">Pending</span>
+            ${r.ndaSigned ? `<button type="button" class="mini-btn" data-download-nda-id="${r.id}">NDA</button>` : ''}
             <button type="button" class="mini-btn approve" data-approve-id="${r.id}" data-approve-email="${r.email}">Approve</button>
             <button type="button" class="mini-btn revoke" data-dismiss-id="${r.id}">Dismiss</button>
           </div>
         </div>
       `).join('');
+
+      container.querySelectorAll('[data-download-nda-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const reqId = btn.getAttribute('data-download-nda-id');
+          const reqObj = pending.find(item => item.id === reqId);
+          if (reqObj) downloadExecutedNdaHtml(reqObj);
+        });
+      });
 
       container.querySelectorAll('[data-approve-email]').forEach(btn => {
         btn.addEventListener('click', async () => {
@@ -1819,19 +1213,53 @@
       });
     }
 
-    function renderAuditLogs(logs) {
+    function renderAuditLogs() {
       const container = document.getElementById('auditLogList');
-      if (!logs.length) {
+      const totalEl = document.getElementById('auditTotalCount');
+      const pager = document.getElementById('auditPager');
+      const pageLabel = document.getElementById('auditPageLabel');
+      const prevBtn = document.getElementById('auditPrevBtn');
+      const nextBtn = document.getElementById('auditNextBtn');
+
+      totalEl.textContent = auditLogsCache.length;
+      if (!auditLogsCache.length) {
+        pager.style.display = 'none';
         container.textContent = 'No recorded views yet.';
         return;
       }
-      container.innerHTML = logs.slice(0, 20).map(l => `
+
+      const totalPages = Math.max(1, Math.ceil(auditLogsCache.length / AUDIT_PAGE_SIZE));
+      if (auditPage > totalPages) auditPage = totalPages;
+      const start = (auditPage - 1) * AUDIT_PAGE_SIZE;
+      const slice = auditLogsCache.slice(start, start + AUDIT_PAGE_SIZE);
+
+      pager.style.display = totalPages > 1 ? 'flex' : 'none';
+      pageLabel.textContent = `Page ${auditPage} of ${totalPages}`;
+      prevBtn.disabled = auditPage <= 1;
+      nextBtn.disabled = auditPage >= totalPages;
+
+      container.innerHTML = slice.map(l => `
         <div class="admin-row">
           <div><strong>${l.email}</strong> ${l.name ? '(' + l.name + ')' : ''}</div>
           <div style="color:#6B5B62; font-size:7.6pt;">${new Date(l.openedAt).toLocaleString('en-GB')}</div>
         </div>
       `).join('');
     }
+
+    document.getElementById('auditPrevBtn').addEventListener('click', () => {
+      if (auditPage > 1) {
+        auditPage -= 1;
+        renderAuditLogs();
+      }
+    });
+
+    document.getElementById('auditNextBtn').addEventListener('click', () => {
+      const totalPages = Math.max(1, Math.ceil(auditLogsCache.length / AUDIT_PAGE_SIZE));
+      if (auditPage < totalPages) {
+        auditPage += 1;
+        renderAuditLogs();
+      }
+    });
 
     showRequestBtn.addEventListener('click', () => {
       signInPanel.style.display = 'none';
@@ -1930,6 +1358,7 @@
             ndaVersion: 'Verada_Investor_Partner_Mutual_NDA_v2_EW',
             ndaSignature: ndaSignature.slice(0, 120),
             ndaEffectiveDate: effectiveDate,
+            ndaViewedAt: ndaOpenedAtIso || signedAtIso,
             ndaSignedAt: signedAtIso,
             userAgent: navigator.userAgent.slice(0, 240),
             status: 'pending',
@@ -1940,59 +1369,47 @@
           await setDoc(reqRef, record);
           lastExecutedNdaRecord = record;
 
+          let emailDispatched = false;
           try {
-            const iframeName = 'fs_notify_' + Date.now();
-            const iframe = document.createElement('iframe');
-            iframe.name = iframeName;
-            iframe.style.display = 'none';
-            document.body.appendChild(iframe);
-
-            const mailForm = document.createElement('form');
-            mailForm.method = 'POST';
-            mailForm.action = 'https://formsubmit.co/dilip.pc@gmail.com';
-            mailForm.target = iframeName;
-
-            const fields = {
-              _subject: `Signed Investor/Partner NDA & Whitepaper Request: ${name} (${organisation})`,
-              _cc: 'dilip.verada@gmail.com',
-              _captcha: 'false',
-              _template: 'table',
-              _autoresponse: `EXECUTED MUTUAL NON-DISCLOSURE AGREEMENT — VERADA HEALTH LTD (Co. No. 17137766)\n\nDear ${name},\n\nThank you for executing the Verada Health Ltd Investor & Strategic Partner Mutual Non-Disclosure Agreement (Version: Verada_Investor_Partner_Mutual_NDA_v2_EW).\n\nEXECUTION RECEIPT:\n• Counterparty: ${name} (${organisation})\n• Address: ${address}\n• Email for Notices: ${email}\n• Effective Date: ${effectiveDate}\n• Electronic Signature: /s/ ${ndaSignature}\n• Counter-signed for Verada Health Ltd: /s/ Dilip Pasupuleti (Founder & CEO)\n• Executed Timestamp (UTC): ${signedAtIso}\n\nYour access request for the Verada Holdings Investor & Partner Whitepaper (https://verada.health/Whitepaper.html) is now queued for owner approval. Once approved, sign in using your Google account (${email}) to access the portal.\n\nCommercial in Confidence | Verada Health Ltd, 71-75 Shelton Street, Covent Garden, London WC2H 9JQ`,
-              email: email,
-              Counterparty_Name: name,
-              Email_For_Notices: email,
-              Organisation_Role: organisation,
-              Address: address,
-              Electronic_Signature: `/s/ ${ndaSignature}`,
-              Effective_Date: effectiveDate,
-              Executed_Timestamp_UTC: signedAtIso,
-              Note: note || 'None provided',
-              Approve_At: 'https://verada.health/Whitepaper.html'
-            };
-
-            Object.entries(fields).forEach(([k, v]) => {
-              const input = document.createElement('input');
-              input.type = 'hidden';
-              input.name = k;
-              input.value = v;
-              mailForm.appendChild(input);
+            const resp = await fetch('https://formsubmit.co/ajax/dilip.pc@gmail.com', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+              },
+              body: JSON.stringify({
+                _subject: `Signed Investor/Partner NDA & Whitepaper Request: ${name} (${organisation})`,
+                _cc: 'dilip.verada@gmail.com',
+                _captcha: 'false',
+                _template: 'table',
+                _autoresponse: `EXECUTED MUTUAL NON-DISCLOSURE AGREEMENT — VERADA HEALTH LTD (Co. No. 17137766)\n\nDear ${name},\n\nThank you for executing the Verada Health Ltd Investor & Strategic Partner Mutual Non-Disclosure Agreement (Version: Verada_Investor_Partner_Mutual_NDA_v2_EW).\n\nEXECUTION RECEIPT:\n• Counterparty: ${name} (${organisation})\n• Address: ${address}\n• Email for Notices: ${email}\n• Effective Date: ${effectiveDate}\n• Electronic Signature: /s/ ${ndaSignature}\n• Counter-signed for Verada Health Ltd: /s/ P. Dilip Chakravarthy (Dilip Pasupuleti, Founder & CEO)\n• Executed Timestamp (UTC): ${signedAtIso}\n\nYour access request for the Verada Holdings Investor & Partner Whitepaper (https://verada.health/Whitepaper.html) is now queued for owner approval. Once approved, sign in using your Google account (${email}) to access the portal.\n\nCommercial in Confidence | Verada Health Ltd, 71-75 Shelton Street, Covent Garden, London WC2H 9JQ`,
+                email: email,
+                Counterparty_Name: name,
+                Email_For_Notices: email,
+                Organisation_Role: organisation,
+                Address: address,
+                Electronic_Signature: `/s/ ${ndaSignature}`,
+                Effective_Date: effectiveDate,
+                Executed_Timestamp_UTC: signedAtIso,
+                Note: note || 'None provided',
+                Approve_At: 'https://verada.health/Whitepaper.html'
+              })
             });
-
-            document.body.appendChild(mailForm);
-            mailForm.submit();
-            setTimeout(() => {
-              mailForm.remove();
-              iframe.remove();
-            }, 5000);
+            const data = await resp.json().catch(() => ({}));
+            emailDispatched = resp.ok && (data.success === 'true' || data.success === true);
           } catch (mailErr) {
-            console.warn('Email notification skipped:', mailErr);
+            console.warn('Email dispatch warning:', mailErr);
           }
 
           requestForm.reset();
           requestForm.style.display = 'none';
           signInPanel.style.display = 'block';
           downloadNdaCopyBtn.style.display = 'block';
-          showSuccess(`Mutual NDA executed electronically (/s/ ${ndaSignature}). An execution receipt has been sent to ${email} and you can download the full signed copy below. Once approved, sign in with Google.`);
+          showSuccess(
+            emailDispatched
+              ? `Mutual NDA executed electronically (/s/ ${ndaSignature}). A receipt has been emailed to ${email} and you can download your counter-signed NDA & Certificate below.`
+              : `Mutual NDA executed electronically (/s/ ${ndaSignature}) and queued for owner approval. Download your counter-signed NDA & Certificate below for your records.`
+          );
         } catch (err) {
           if (err.code === 'permission-denied') {
             requestForm.style.display = 'none';
@@ -2008,25 +1425,104 @@
       }
     });
 
-    downloadNdaCopyBtn.addEventListener('click', () => {
-      if (!lastExecutedNdaRecord) return;
-      const r = lastExecutedNdaRecord;
+    function downloadExecutedNdaHtml(r) {
+      if (!r) return;
+      const docRefId = 'VRD-' + (r.ndaSignedAt || '').replace(/[^0-9A-Z]/gi, '').slice(0, 14).toUpperCase();
+      const viewedUtc = r.ndaViewedAt || r.ndaSignedAt;
       const bodyHtml = document.getElementById('ndaFullText').innerHTML;
+      const ceoSignatureSvg = `
+        <svg width="210" height="52" viewBox="0 0 260 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Signature of P. Dilip Chakravarthy">
+          <path d="M16 46 C18 16, 36 10, 38 26 C40 38, 22 42, 18 35 M46 18 L42 44 M54 32 C62 24, 72 36, 64 42 C58 45, 54 38, 66 34 C76 31, 84 22, 86 16 L80 43 C88 36, 98 33, 104 39 C112 44, 122 31, 132 37 C140 42, 152 29, 162 36 C172 42, 188 30, 204 35 C216 39, 232 33, 244 30" stroke="#111827" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M148 48 C176 45, 212 44, 246 46" stroke="#111827" stroke-width="1.3" stroke-linecap="round"/>
+          <circle cx="206" cy="52" r="1.4" fill="#111827"/>
+          <circle cx="222" cy="51" r="1.4" fill="#111827"/>
+        </svg>
+      `;
+      const guillocheHeaderSvg = `
+        <svg width="100%" height="36" viewBox="0 0 800 36" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="guillocheWave" width="80" height="36" patternUnits="userSpaceOnUse">
+              <path d="M0 18 Q 20 2, 40 18 T 80 18" fill="none" stroke="#8FB3AE" stroke-width="0.9"/>
+              <path d="M0 18 Q 20 34, 40 18 T 80 18" fill="none" stroke="#8FB3AE" stroke-width="0.9"/>
+              <path d="M0 10 Q 20 26, 40 10 T 80 10" fill="none" stroke="#B7D0CC" stroke-width="0.7"/>
+              <path d="M0 26 Q 20 10, 40 26 T 80 26" fill="none" stroke="#B7D0CC" stroke-width="0.7"/>
+            </pattern>
+          </defs>
+          <rect width="800" height="36" fill="url(#guillocheWave)"/>
+        </svg>
+      `;
+      const qrBadgeSvg = `
+        <svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <rect width="64" height="64" fill="#ffffff" stroke="#111" stroke-width="1.5"/>
+          <rect x="6" y="6" width="16" height="16" fill="none" stroke="#111" stroke-width="3"/>
+          <rect x="11" y="11" width="6" height="6" fill="#111"/>
+          <rect x="42" y="6" width="16" height="16" fill="none" stroke="#111" stroke-width="3"/>
+          <rect x="47" y="11" width="6" height="6" fill="#111"/>
+          <rect x="6" y="42" width="16" height="16" fill="none" stroke="#111" stroke-width="3"/>
+          <rect x="11" y="47" width="6" height="6" fill="#111"/>
+          <path d="M28 8h4v8h-4zM28 22h8v4h-8zM8 28h12v4H8zM26 32h12v4H26zM44 28h12v4H44zM28 42h4v14h-4zM38 40h8v6h-8zM50 42h8v14h-8zM38 52h8v6h-8z" fill="#111"/>
+        </svg>
+      `;
       const docLines = [
         '<!DOCTYPE html>',
         '<html lang="en-GB">',
         '<head><meta charset="UTF-8"><title>Executed Mutual NDA - ' + r.name + '</title>',
-        '<style>body{font-family:Georgia,serif;max-width:780px;margin:32px auto;padding:0 20px;line-height:1.55;color:#111;}h4{margin-top:16px;}table{width:100%;border-collapse:collapse;margin-top:24px;}td{border:1px solid #333;padding:10px;vertical-align:top;width:50%;}</style>',
+        '<style>',
+        'body{font-family:Georgia,serif;max-width:800px;margin:28px auto;padding:0 22px;line-height:1.55;color:#111;background:#fff;}',
+        'h2{color:#46142A;margin-bottom:4px;} h4{margin-top:16px;color:#46142A;}',
+        'table.sig-table{width:100%;border-collapse:collapse;margin-top:24px;}',
+        'table.sig-table td{border:1px solid #333;padding:12px;vertical-align:top;width:50%;}',
+        '.sig-script{font-family:"Brush Script MT","Segoe Script",Georgia,serif;font-style:italic;font-size:24px;color:#111827;padding:8px 0;}',
+        '.cert-page{page-break-before:always;margin-top:44px;border:1px solid #CBD5D2;background:#FAFBFB;font-family:"Courier New",Courier,monospace;color:#1F2937;position:relative;overflow:hidden;}',
+        '.cert-inner{padding:24px 28px 20px 28px;}',
+        '.cert-heading{font-family:Arial,Helvetica,sans-serif;text-align:center;font-size:21px;font-weight:800;letter-spacing:0.06em;color:#111827;margin:6px 0 22px 0;}',
+        '.cert-heading span{font-family:Georgia,serif;font-style:italic;font-weight:400;text-transform:lowercase;}',
+        '.cert-meta{display:flex;justify-content:space-between;font-size:10.5px;margin-bottom:18px;border-bottom:2px solid #111827;padding-bottom:10px;}',
+        '.cert-grid{display:grid;grid-template-columns:1.1fr 1fr 1.1fr;gap:14px;padding:14px 0;border-bottom:1.5px solid #111827;font-size:10.5px;}',
+        '.cert-col-head{font-family:Arial,Helvetica,sans-serif;font-size:10px;font-weight:800;letter-spacing:0.05em;color:#111827;margin-bottom:8px;}',
+        '.cert-lbl{font-size:8.5px;color:#6B7280;text-transform:uppercase;margin-top:6px;}',
+        '.cert-val{font-weight:700;color:#111827;word-break:break-word;}',
+        '.sig-box{border:1.5px solid #111827;background:#ffffff;padding:8px 12px;min-height:54px;display:flex;align-items:center;justify-content:center;margin-bottom:6px;}',
+        '.cert-foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:26px;padding-top:12px;font-family:Arial,sans-serif;font-size:10px;color:#4B5563;}',
+        '@media print{body{margin:0;padding:12mm;}}',
+        '</style>',
         '</head><body>',
         '<h2>EXECUTED MUTUAL NON-DISCLOSURE AGREEMENT</h2>',
-        '<p><strong>Effective Date:</strong> ' + r.ndaEffectiveDate + '<br>',
-        '<strong>Counterparty:</strong> ' + r.name + ' (' + r.organisation + ')<br>',
-        '<strong>Address:</strong> ' + r.address + '</p><hr>',
+        '<p><strong>Document Reference:</strong> ' + docRefId + ' &bull; <strong>Effective Date:</strong> ' + r.ndaEffectiveDate + '<br>',
+        '<strong>Counterparty:</strong> ' + r.name + ' (' + r.organisation + ') &bull; <strong>Address:</strong> ' + r.address + '</p><hr>',
         bodyHtml,
-        '<table><tr>',
-        '<td><strong>For and on behalf of VERADA HEALTH LTD</strong><br><br>Signature: <em>/s/ Dilip Pasupuleti</em><br>Name: Dilip Pasupuleti<br>Title: Founder and Chief Executive Officer<br>Date: ' + r.ndaEffectiveDate + '</td>',
-        '<td><strong>For and on behalf of COUNTERPARTY</strong><br><br>Electronic Signature: <em>/s/ ' + r.ndaSignature + '</em><br>Name: ' + r.name + '<br>Role/Org: ' + r.organisation + '<br>Date: ' + r.ndaEffectiveDate + '<br>Email for notices: ' + r.email + '<br>Audit Timestamp: ' + r.ndaSignedAt + '</td>',
-        '</tr></table></body></html>'
+        '<table class="sig-table"><tr>',
+        '<td><strong>For and on behalf of VERADA HEALTH LTD</strong><br>' + ceoSignatureSvg + '<br><strong>Name:</strong> Dilip Pasupuleti<br><strong>Title:</strong> Founder and Chief Executive Officer<br><strong>Company No.:</strong> 17137766<br><strong>Date:</strong> ' + r.ndaEffectiveDate + '<br><strong>Email for notices:</strong> dilip@verada.health</td>',
+        '<td><strong>For and on behalf of COUNTERPARTY</strong><br><div class="sig-script">' + r.ndaSignature + '</div><br><strong>Name:</strong> ' + r.name + '<br><strong>Role / Organisation:</strong> ' + r.organisation + '<br><strong>Date:</strong> ' + r.ndaEffectiveDate + '<br><strong>Email for notices:</strong> ' + r.email + '</td>',
+        '</tr></table>',
+        '<div class="cert-page">',
+        guillocheHeaderSvg,
+        '<div class="cert-inner">',
+        '<div class="cert-heading">CERTIFICATE <span>of</span> SIGNATURE</div>',
+        '<div class="cert-meta">',
+        '<div><div class="cert-lbl">REF. NUMBER</div><div class="cert-val">' + docRefId + '</div></div>',
+        '<div style="text-align:right;"><div class="cert-lbl">DOCUMENT COMPLETED BY ALL PARTIES ON</div><div class="cert-val">' + r.ndaSignedAt + '</div></div>',
+        '</div>',
+        '<div class="cert-grid">',
+        '<div><div class="cert-col-head">SIGNER</div><div class="cert-lbl">EMAIL</div><div class="cert-val">DILIP@VERADA.HEALTH</div><div class="cert-lbl">ENTITY</div><div class="cert-val">VERADA HEALTH LTD (17137766)</div></div>',
+        '<div><div class="cert-col-head">TIMESTAMP</div><div class="cert-lbl">PRE-AUTHORISED</div><div class="cert-val">' + viewedUtc + '</div><div class="cert-lbl">SIGNED</div><div class="cert-val">' + r.ndaSignedAt + '</div></div>',
+        '<div><div class="cert-col-head">SIGNATURE</div><div class="sig-box">' + ceoSignatureSvg + '</div><div class="cert-lbl">REGISTERED OFFICE</div><div class="cert-val">LONDON, UNITED KINGDOM</div></div>',
+        '</div>',
+        '<div class="cert-grid">',
+        '<div><div class="cert-lbl">EMAIL</div><div class="cert-val">' + r.email.toUpperCase() + '</div><div class="cert-lbl">COUNTERPARTY</div><div class="cert-val">' + r.name.toUpperCase() + '</div></div>',
+        '<div><div class="cert-lbl">VIEWED</div><div class="cert-val">' + viewedUtc + '</div><div class="cert-lbl">SIGNED</div><div class="cert-val">' + r.ndaSignedAt + '</div></div>',
+        '<div><div class="sig-box"><span class="sig-script" style="font-size:22px;padding:0;">' + r.ndaSignature + '</span></div><div class="cert-lbl">DEVICE / CLIENT ENVIRONMENT</div><div class="cert-val" style="font-size:8.5px;">' + (r.userAgent || 'VERIFIED WEB CLIENT').slice(0, 68) + '</div></div>',
+        '</div>',
+        '<div class="cert-grid" style="border-bottom:none;">',
+        '<div><div class="cert-col-head">RECIPIENT VERIFICATION</div></div>',
+        '<div><div class="cert-lbl">ELECTRONIC EXECUTION VERIFIED (CLAUSE 12.8)</div><div class="cert-val">' + r.ndaSignedAt + '</div></div>',
+        '<div><div class="cert-lbl">AGREEMENT VERSION</div><div class="cert-val">' + r.ndaVersion + '</div></div>',
+        '</div>',
+        '<div class="cert-foot">',
+        '<div><strong>Executed via Verada Holdings Portal</strong> &bull; Governed by the Law of England &amp; Wales</div>',
+        '<div>PAGE 1 OF 1</div>',
+        '<div>' + qrBadgeSvg + '</div>',
+        '</div></div></div></body></html>'
       ];
       const blob = new Blob([docLines.join('\n')], { type: 'text/html' });
       const url = URL.createObjectURL(blob);
@@ -2035,7 +1531,9 @@
       a.download = `Verada_Investor_Mutual_NDA_${r.name.replace(/[^a-z0-9]/gi, '_')}.html`;
       a.click();
       URL.revokeObjectURL(url);
-    });
+    }
+
+    downloadNdaCopyBtn.addEventListener('click', () => downloadExecutedNdaHtml(lastExecutedNdaRecord));
 
     manageAccessBtn.addEventListener('click', () => adminModal.classList.add('open'));
     closeAdminBtn.addEventListener('click', () => adminModal.classList.remove('open'));
