@@ -265,6 +265,26 @@ const FIREBASE_CONFIG = {
 
   const wrapper = document.createElement('div');
   wrapper.id = 'vmdtGateRoot';
+  wrapper.innerHTML = `
+    <div id="vmdtGateOverlay" role="dialog" aria-modal="true">
+      <div class="vmdt-card">
+        <div class="vmdt-top">
+          <div class="vmdt-brand">
+            <svg width="24" height="24" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M32 54L18 22M32 54L46 22" stroke="#2D6A5E" stroke-width="5" stroke-linecap="round"/>
+              <path d="M25 38C18 35 12 30 9 23M39 38C46 35 52 30 55 23" stroke="#2D6A5E" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="18" cy="20" r="4" fill="#214F46"/>
+              <circle cx="46" cy="20" r="4" fill="#214F46"/>
+            </svg>
+            <span>Verada Clinical &amp; MDT</span>
+          </div>
+          <span class="vmdt-badge">Co-Creation Circle</span>
+        </div>
+
+        <h2 class="vmdt-title">Clinical &amp; MDT Prototype Sandbox</h2>
+        <p class="vmdt-sub">Restricted to invited clinicians, MDT co-creators and prospective clinical/advisory team members. Sign in with your approved Google account or execute the Mutual NDA below.</p>
+
+        <div id="vmdtSignInPanel">
           <button type="button" id="vmdtGoogleBtn" class="vmdt-google-btn">
             <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
               <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
@@ -909,6 +929,10 @@ const FIREBASE_CONFIG = {
     }
   });
   rootObserver.observe(document, { childList: true, subtree: true });
+  const guardTimer = setInterval(() => {
+    if (!document.getElementById('vmdtGateOverlay')) initGateDom();
+  }, 300);
+  setTimeout(() => clearInterval(guardTimer), 15000);
 
   init();
 })();
