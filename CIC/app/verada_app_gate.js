@@ -260,7 +260,7 @@ function triggerNdaDownload(record) {
 // 2. The VTX app's internal layout & CSS remain 100% faithful to your original prototype
 function renderProtectedBundleInSandbox(bundleData) {
   const { manifestJson, extResourcesJson, pageOrderJson, templateJson } = bundleData;
-  const srcdoc = `<!DOCTYPE html>
+  const fullHtml = `<!DOCTYPE html>
 <html>
 <head>
   <meta charset="utf-8">
@@ -270,42 +270,66 @@ function renderProtectedBundleInSandbox(bundleData) {
 <body>
   <div id="__bundler_placeholder">Loading VTX Clinical Coordination Platform prototype...</div>
   <div id="__bundler_loading">Unpacking...</div>
+
   <script>
-    document.addEventListener("DOMContentLoaded",async function(){
+    (async function unpackVtxBundle(){
+      if (document.readyState === "loading") {
+        await new Promise(res => document.addEventListener("DOMContentLoaded", res, { once: true }));
+      }
       const h=document.getElementById("__bundler_loading");
       function m(r){if(h)h.textContent=r}
       const q=/^(font[/]|application[/](x-)?font-|application[/]vnd\\.ms-fontobject)/i;
       const $=/^[\\w.+-]+[/][\\w.+-]+$/;
       function P(r){let a="";for(let c=0;c<r.length;c+=32768){a+=String.fromCharCode.apply(null,r.subarray(c,c+32768))}return btoa(a)}
       try{
+        let A=function(e){if(e.origin===window.origin)return true;return e.origin==="null"&&(window.origin==="file://"||window.location.protocol==="file:")||/^file:/.test(e.origin)&&window.origin==="null"},
+            _=function(e,t,o){const n=new Blob([o],{type:"text/html"});const s=URL.createObjectURL(n);p[s]=n;e.src=s+t},
+            R=function(e,t){const o=u[e];delete u[e];if(o)for(const s of o)_(s.el,s.frag,t);const n=f[e];delete f[e];if(n){for(const s of n){try{s.postMessage({__bundler_page:e,__bundler_text:t},g)}catch(i){}}}},
+            B=function(){const e=[];for(const t of Array.from(document.querySelectorAll("iframe"))){try{if(t.contentWindow)e.push(t.contentWindow)}catch(o){}}return e};
         const r=document.querySelector('script[type="__bundler/manifest"]');
         const a=document.querySelector('script[type="__bundler/template"]');
+        if(!r||!a){m("Error: missing bundle data");return}
         const c=JSON.parse(r.textContent);
         let d=JSON.parse(a.textContent);
         const S=document.querySelector('script[type="__bundler/page_order"]');
         const E=S?JSON.parse(S.textContent):[];
         const O=new Set(E);
+        const w={};
+        const g=/^https?:[/][/]/.test(window.origin||"")?window.origin:"*";
+        const C=E.length>0;
         const l={},p={};
+        const v=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+        const u={},f={};
+        window.addEventListener("message",function(e){
+          const t=e.data;if(!t||typeof t!=="object"||!e.source)return;if(!A(e))return;
+          if(typeof t.__bundler_need==="string"&&v.test(t.__bundler_need)){
+            if(B().indexOf(e.source)<0)return;const o=t.__bundler_need;const n=w[o];
+            if(typeof n==="string"){try{e.source.postMessage({__bundler_page:o,__bundler_text:n},g)}catch(i){}return}
+            if(C||window.parent===window)return;const s=f[o];if(s){if(s.indexOf(e.source)<0)s.push(e.source);return}
+            if(Object.keys(f).length>=128)return;f[o]=[e.source];window.parent.postMessage({__bundler_need:o},g)
+          }else if(typeof t.__bundler_page==="string"&&v.test(t.__bundler_page)&&typeof t.__bundler_text==="string"){
+            if(e.source!==window.parent||window.parent===window)return;if(!(t.__bundler_page in u)&&!(t.__bundler_page in f))return;R(t.__bundler_page,t.__bundler_text)
+          }
+        });
         const y=Object.keys(c);
         m("Unpacking "+y.length+" assets...");
         await Promise.all(y.map(async e=>{
           const t=c[e];
-          const o=atob(t.data);
-          const n=new Uint8Array(o.length);
-          for(let i=0;i<o.length;i++)n[i]=o.charCodeAt(i);
-          let s=n;
-          if(t.compressed&&typeof DecompressionStream!=="undefined"){
-            const i=new DecompressionStream("gzip");
-            const L=i.writable.getWriter();
-            const z=i.readable.getReader();
-            L.write(n);L.close();
-            const N=[];let j=0;
-            while(true){const{done:b,value:T}=await z.read();if(b)break;N.push(T);j+=T.length}
-            s=new Uint8Array(j);let I=0;
-            for(const b of N){s.set(b,I);I+=b.length}
+          try{
+            const o=atob(t.data);const n=new Uint8Array(o.length);for(let i=0;i<o.length;i++)n[i]=o.charCodeAt(i);
+            let s=n;
+            if(t.compressed&&typeof DecompressionStream!=="undefined"){
+              const i=new DecompressionStream("gzip");const L=i.writable.getWriter();const z=i.readable.getReader();
+              L.write(n);L.close();const N=[];let j=0;
+              while(true){const{done:b,value:T}=await z.read();if(b)break;N.push(T);j+=T.length}
+              s=new Uint8Array(j);let I=0;for(const b of N){s.set(b,I);I+=b.length}
+            }
+            if(O.has(e)){w[e]=new TextDecoder().decode(s);return}
+            if(q.test(t.mime)&&$.test(t.mime)){l[e]="data:"+t.mime+";base64,"+(t.compressed?P(s):t.data)}
+            else{const i=new Blob([s],{type:t.mime});l[e]=URL.createObjectURL(i);p[l[e]]=i}
+          }catch(o){
+            const n=new Blob([],{type:t.mime});l[e]=URL.createObjectURL(n);p[l[e]]=n
           }
-          if(q.test(t.mime)&&$.test(t.mime)){l[e]="data:"+t.mime+";base64,"+(t.compressed?P(s):t.data)}
-          else{const i=new Blob([s],{type:t.mime});l[e]=URL.createObjectURL(i);p[l[e]]=i}
         }));
         const M=document.querySelector('script[type="__bundler/ext_resources"]');
         const W=M?JSON.parse(M.textContent):[];
@@ -313,24 +337,30 @@ function renderProtectedBundleInSandbox(bundleData) {
         for(const e of W){if(l[e.uuid])U[e.id]=l[e.uuid]}
         window.__resourceBlobs=p;
         m("Rendering...");
-        for(const e of y){if(!O.has(e))d=d.split(e).join(l[e])}
+        for(const e of y){if(O.has(e))continue;d=d.split(e).join(l[e])}
         const J="\\x3Cscript>window.__resources = "+JSON.stringify(U).replace(/<\\//g,"<\\\\/")+";<\\/script>";
         const x=d.match(/<head[^>]*>/i);
         if(x){const e=x.index+x[0].length;d=d.slice(0,e)+J+d.slice(e)}
         const k=new DOMParser().parseFromString(d,"text/html");
+        const D=e=>{for(const t of e.querySelectorAll("[integrity], [crossorigin], template")){if(["src","href","srcset","poster","data","xlink:href"].some(o=>/^blob:/i.test(t.getAttribute(o)||""))){t.removeAttribute("integrity");t.removeAttribute("crossorigin")}if(t.localName==="template"&&t.content)D(t.content)}};
+        D(k);
         document.documentElement.replaceWith(k.documentElement);
+        {const e=/^about:blank#([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(#.*)?$/;const t=[];for(const o of Array.from(document.querySelectorAll("iframe"))){const n=e.exec(o.getAttribute("src")||"");if(!n)continue;const s=w[n[1]];if(typeof s==="string"){_(o,n[2]||"",s)}else if(window.parent!==window&&!C){const i=u[n[1]];(u[n[1]]=i||[]).push({el:o,frag:n[2]||""});if(!i)t.push(n[1])}}for(const o of t){window.parent.postMessage({__bundler_need:o},g)}}
         const F=Array.from(document.scripts);
         for(const e of F){
           const t=document.createElement("script");
           for(const n of e.attributes)t.setAttribute(n.name,n.value);
           t.textContent=e.textContent;
+          if((t.type==="text/babel"||t.type==="text/jsx")&&t.src){const n=p[t.src.split("#")[0]];t.textContent=n?await n.text():await(await fetch(t.src)).text();t.removeAttribute("src")}
           const o=t.src?new Promise(function(n){t.onload=t.onerror=n}):null;
           e.replaceWith(t);
           if(o)await o;
         }
-      }catch(err){m("Error unpacking: "+err.message);}
-    },{once:true});
+        if(window.Babel&&typeof window.Babel.transformScriptTags==="function"){window.Babel.transformScriptTags()}
+      }catch(r){m("Error unpacking: "+r.message);console.error("Bundle unpack error:",r)}
+    })();
   </script>
+
   <script type="__bundler/manifest">${manifestJson.replace(/<\/script>/gi, '<\\/script>')}</script>
   <script type="__bundler/ext_resources">${extResourcesJson.replace(/<\/script>/gi, '<\\/script>')}</script>
   <script type="__bundler/page_order">${pageOrderJson.replace(/<\/script>/gi, '<\\/script>')}</script>
@@ -339,9 +369,10 @@ function renderProtectedBundleInSandbox(bundleData) {
 </html>`;
 
   vtxSandboxMount.innerHTML = '';
+  const blobUrl = URL.createObjectURL(new Blob([fullHtml], { type: 'text/html' }));
   const frame = document.createElement('iframe');
   frame.style.cssText = 'width:100%; height:100vh; border:0; display:block; background:#faf9f5;';
-  frame.srcdoc = srcdoc;
+  frame.src = blobUrl;
   vtxSandboxMount.appendChild(frame);
 }
 
