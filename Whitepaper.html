@@ -155,6 +155,96 @@
     p { margin: 0; color: var(--ink-body); }
     .lead { font-size: 9.8pt; line-height: 1.48; color: var(--ink-dark); }
 
+    /* Cover Elements */
+    .cover-top { display: flex; justify-content: space-between; align-items: center; }
+    .cover-logo-lockup { display: flex; align-items: center; gap: 10pt; }
+    .cover-wordmark { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20pt; font-weight: 800; letter-spacing: -0.02em; color: #ffffff; }
+    .cover-badge { background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.25); padding: 4pt 10pt; border-radius: 999px; font-size: 7.5pt; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #F7EBF0; }
+    .cover-hero { margin-top: 32pt; }
+    .cover-eyebrow { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 8.5pt; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #F2A7C3; margin-bottom: 10pt; }
+    .cover-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 31pt; line-height: 1.12; font-weight: 800; letter-spacing: -0.025em; color: #ffffff; margin-bottom: 14pt; }
+    .cover-subtitle { font-size: 11.2pt; line-height: 1.55; color: rgba(255, 255, 255, 0.88); max-width: 94%; }
+    .cover-divider { width: 48pt; height: 3pt; background-color: var(--berry); border-radius: 2pt; margin: 22pt 0; }
+    .cover-thesis-card { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.18); border-left: 4pt solid var(--berry); border-radius: 6pt; padding: 14pt 16pt; margin-top: 16pt; }
+    .cover-thesis-label { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 8pt; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #F2A7C3; margin-bottom: 5pt; }
+    .cover-thesis-text { font-size: 9.8pt; line-height: 1.55; color: #ffffff; }
+    .cover-pillars { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7pt; margin-top: 22pt; }
+    .cover-pillar { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 5pt; padding: 8pt 8pt; }
+    .cover-pillar-num { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 7.5pt; font-weight: 700; color: #F2A7C3; margin-bottom: 3pt; }
+    .cover-pillar-name { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 7.8pt; font-weight: 700; line-height: 1.25; color: #ffffff; }
+
+    /* Structured Cards & Grids */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7.5pt; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6pt; }
+    .card { background: #ffffff; border: 1px solid var(--rule); border-radius: 6pt; padding: 8.5pt 10pt; box-shadow: 0 1px 3px rgba(70, 20, 42, 0.04); }
+    .card-blush { background: var(--blush-tint); border: 1px solid var(--blush-border); border-radius: 6pt; padding: 8.5pt 10pt; }
+    .card-sage { background: var(--sage-tint); border: 1px solid #C6DDD8; border-radius: 6pt; padding: 8.5pt 10pt; }
+    .card-sand { background: var(--sand-tint); border: 1px solid #EDD6B4; border-radius: 6pt; padding: 8.5pt 10pt; }
+    .card-num { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 7.5pt; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--berry); margin-bottom: 2pt; }
+    .card-sage .card-num { color: var(--sage); }
+    .card-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 8.8pt; font-weight: 700; color: var(--plum-deep); margin-bottom: 3pt; }
+    .card-sage .card-title { color: #1E4B42; }
+    .card-sand .card-title { color: #7C511A; }
+    .card p, .card-blush p, .card-sage p, .card-sand p { font-size: 8.3pt; line-height: 1.4; }
+
+    /* Callout Banners */
+    .callout { border-left: 3.5pt solid var(--berry); background: var(--blush-tint); padding: 7.5pt 10.5pt; border-radius: 0 5pt 5pt 0; }
+    .callout.sage { border-left-color: var(--sage); background: var(--sage-tint); }
+    .callout.sand { border-left-color: var(--sand); background: var(--sand-tint); }
+    .callout-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 8pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--plum-deep); margin-bottom: 2pt; }
+    .callout.sage .callout-title { color: #1E4B42; }
+    .callout.sand .callout-title { color: #7C511A; }
+    .callout p { font-size: 8.4pt; line-height: 1.4; }
+
+    /* Architecture Diagram */
+    .arch-box { background: #ffffff; border: 1px solid var(--rule); border-radius: 8pt; padding: 11pt; }
+    .arch-parent { background: var(--plum-deep); color: #ffffff; border-radius: 6pt; padding: 9pt 12pt; text-align: center; }
+    .arch-parent-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 10.5pt; font-weight: 800; letter-spacing: 0.03em; color: #ffffff; }
+    .arch-parent-sub { font-size: 7.8pt; letter-spacing: 0.08em; text-transform: uppercase; color: #F2A7C3; margin-top: 2pt; }
+    .arch-connector { height: 14pt; display: flex; justify-content: center; align-items: center; }
+    .arch-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6pt; }
+    .arch-node { background: var(--off-white); border: 1px solid var(--blush-border); border-top: 3pt solid var(--berry); border-radius: 5pt; padding: 7.5pt 6.5pt; }
+    .arch-node.sage-top { border-top-color: var(--sage); border-color: #C6DDD8; }
+    .arch-node-num { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 7.5pt; font-weight: 800; color: var(--berry); margin-bottom: 2pt; }
+    .arch-node.sage-top .arch-node-num { color: var(--sage); }
+    .arch-node-name { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 7.8pt; font-weight: 700; line-height: 1.25; color: var(--plum-deep); margin-bottom: 5pt; }
+    .arch-node-list { margin: 0; padding-left: 9pt; font-size: 7.3pt; line-height: 1.35; color: var(--ink-muted); }
+    .arch-node-list li { margin-bottom: 2pt; }
+
+    /* Entity Banner Header */
+    .entity-banner { background: linear-gradient(135deg, #46142A 0%, #641B3B 100%); color: #ffffff; border-radius: 7pt; padding: 10.5pt 13pt; display: flex; justify-content: space-between; align-items: flex-start; gap: 12pt; }
+    .entity-banner.sage-theme { background: linear-gradient(135deg, #214F46 0%, #2D6A5E 100%); }
+    .entity-banner-kicker { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 7.3pt; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #F2A7C3; margin-bottom: 2pt; }
+    .entity-banner.sage-theme .entity-banner-kicker { color: #B6DDD5; }
+    .entity-banner-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14pt; font-weight: 800; color: #ffffff; margin-bottom: 2pt; }
+    .entity-banner-sub { font-size: 8.5pt; line-height: 1.38; color: rgba(255, 255, 255, 0.9); }
+
+    /* Evidence Loop Visual */
+    .loop-bar { background: var(--plum-deep); color: #ffffff; border-radius: 6pt; padding: 10pt 12pt; display: flex; flex-direction: column; gap: 6pt; }
+    .loop-steps { display: flex; align-items: center; justify-content: space-between; gap: 6pt; }
+    .loop-step { flex: 1; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 4pt; padding: 5pt 8pt; text-align: center; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 8.5pt; font-weight: 800; letter-spacing: 0.08em; color: #ffffff; }
+    .loop-arrow { color: #F2A7C3; font-weight: 800; font-size: 11pt; }
+
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; font-size: 8.1pt; line-height: 1.36; background: #ffffff; border-radius: 5pt; overflow: hidden; }
+    thead { display: table-header-group; }
+    th { background-color: var(--plum-deep); color: #ffffff; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 7.4pt; letter-spacing: 0.05em; text-transform: uppercase; padding: 5pt 7pt; text-align: left; border: 1px solid var(--plum-deep); }
+    td { padding: 5pt 7pt; border: 1px solid var(--rule); vertical-align: top; color: var(--ink-body); }
+    tbody tr:nth-child(even) td { background-color: #FCF9FA; }
+    td strong { color: var(--plum-deep); font-weight: 700; }
+
+    /* Narrative sub-blocks inside entity pages */
+    .detail-block { background: #ffffff; border: 1px solid var(--rule); border-radius: 5pt; padding: 7.5pt 9.5pt; }
+    .detail-block h4 { font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--plum-deep); margin-bottom: 2.5pt; }
+    .detail-block.sage-accent h4 { color: #1E4B42; }
+    .detail-block p { font-size: 8.3pt; line-height: 1.4; }
+
+    /* Closing Page Cards */
+    .dark-card { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.18); border-top: 3pt solid var(--berry); border-radius: 6pt; padding: 11pt 11pt; }
+    .dark-card h3 { color: #F2A7C3; font-size: 9.8pt; margin-bottom: 5pt; }
+    .dark-card p { color: rgba(255, 255, 255, 0.88); font-size: 8.6pt; line-height: 1.45; }
+
     .auth-gate {
       position: fixed;
       inset: 0;
